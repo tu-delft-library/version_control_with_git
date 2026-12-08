@@ -616,6 +616,8 @@ git push origin main            # uploads the new commit. Refresh GitHub to see 
 
 
 ## 13:40 -  6 💪 GitHub GUI + 7 💪 GitHub Timestamps  - 10'
+> TODO: these exercises feel really boring. Is there a better way to explore GitHub without going into PRs and such?
+
 See `exercises.md`. There is an optional challenge under each numbered exercise.
 
 #### `GitHub GUI` solution:
@@ -660,9 +662,8 @@ Check the tag in GitHub (drop down menu that shows also branches)
 🎦 use [slides](https://tud365.sharepoint.com/:p:/r/sites/ResearchDataServices/Gedeelde%20documenten/Training/Research_Software_Training/lesson_plans/resources/Introduction%20to%20version%20control%20with%20Git.pptx?d=w582c916207804aac981699323fe83c38&csf=1&web=1&e=c4zb1b) 
 > Remember to talk about the most common licenses: MIT, Creative Commons, Apache
 
-## 14:10 - Break - 15'
 
-## 14:25 - LAB: Getting started with Collaboration - 30'
+## 14:10 - LAB: Getting started with Collaboration - 30'
 see `PRACTICAL_collaboration.md` file 
 
 > **The basic collaborative workflow** is: `git pull` → make changes → `git add` → `git commit` → `git push`. Why does it matter that you pull *before* you start editing, rather than only before you push?
@@ -672,10 +673,12 @@ Example of license file
 MIT License
 Copyright (c) 2026 C. Tobon Gomez, Delft, the Netherlands
 ```
+> *INSTRUCTOR NOTE* Last run most people finished after 20-25mins. You can also suggest that they get started on the home assignment.
 
-## 14:55 - 💪 Vevox - 15'
+## 14:40 - 💪 Vevox - 10'
 
 ### Question 1: Places to Create Git Repositories
+> TODO: rephrase this so that it is clear that recipes is already a repository. Maybe adding the git init after cd recipes
 
 Alfredo has a local repository to store his favorite recipes. 
 Alfredo would also like to track information about desserts specifically.
@@ -717,7 +720,7 @@ Luckily, she has been keeping track of her project’s versions using Git! Which
 1. git restore
 2. git restore data_cruncher.py
 3. git restore -s HEAD~1 data_cruncher.py
-4. git restore -s data_cruncher.py
+4. git restore -s <unique ID of last commit> data_cruncher.py
 5. Both 2 and 4
 
 ### Answer 3
@@ -760,7 +763,7 @@ You know multiple ways to modify git history. For each situation, decide which o
 - Forgot to include a file that belongs in the latest commit -> stage the file and run `git commit --amend --no-edit`
 - Discard edits to a file -> git restore <name_of_file>
 
-## 15:10 - Key points - 10'
+## 14:50 - Key points - 5'
 - point to the cheat sheet linked in the `links` document
 - revise the commands by asking to the class what the commands are 
 ```console
@@ -778,6 +781,7 @@ git push            # uploads local changes to remote
 git pull            # downloads changes from remote to local
 ```
 
-## 15:20 - Home assignment - 5'
+## 14:55 - Home assignment - 5'
 At home, go through the exercise in `PRACTICAL_putting_it_all_together.md` file. It should take less than 1 hour to finish it.
 
+## 15:30 - Buffer - 30'
