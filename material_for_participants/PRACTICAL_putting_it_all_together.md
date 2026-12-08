@@ -31,7 +31,7 @@ If something is off (the folder is missing, or the repo is a mess), jump to **âš
     - the gravitational acceleration in meters per second squared
     - the time in seconds
 ```
-# Final velocity of a free falling object after given time
+# Final velocity of a free falling object after a given time
 gravity = 9.81
 time = 2.0
 ```
@@ -300,7 +300,7 @@ git push origin main
 
 ```
 cd ~/Desktop/free_fall
-echo "# Final velocity of a free falling object after given time" > velocity.py
+echo "# Final velocity of a free falling object after a given time" > velocity.py
 echo "gravity = 9.81" >> velocity.py
 echo "time = 2.0" >> velocity.py
 git add velocity.py
@@ -324,7 +324,7 @@ git commit -m "Ignore log and data files"
 
 ```
 cd ~/Desktop/free_fall
-echo "# Final velocity of a free falling object after given time" > velocity.py
+echo "# Final velocity of a free falling object after a given time" > velocity.py
 echo "gravity = 9.81" >> velocity.py
 echo "time = 2.0" >> velocity.py
 git add velocity.py
