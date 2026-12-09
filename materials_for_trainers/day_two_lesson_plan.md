@@ -133,9 +133,21 @@ hash (HEAD -> main, origin/main, b2, b1) Ignore log and data files
 
 ## 10:15 - 1 💪 Get familiar with branches - 10' - TRAINER ONE
 
-See `exercises.md`. There is an optional challenge.
+Follow the steps listed below:
 
-Solution:
+1. Create two branches with any name you like
+2. Create a new branch and switch in one step
+3. Rename them and switch between them
+4. Check the status message and the history in each branch you are in
+
+When you are finished:
+
+5. If you have a branch `master`, rename it to `main`
+6. Return to the branch `main`
+7. Delete all the branches you created in this exercise (**keep `b1` and `b2`**, we need them later)
+
+<details>
+<summary>✅ Solution </summary>
 
 ```console
 git branch pa
@@ -146,10 +158,17 @@ git switch po
 git log --oneline
 git switch pe
 git log --oneline
-git switch main         # stand on main to delete other branches
+git switch main         # stand on main to delete the other branches
 git branch -d pe pi po
 git log --oneline
 ```
+
+If your default branch is still called `master`, rename it with:
+
+```console
+git branch -m master main
+```
+</details>
 
 ## 10:25 - Develop on different branches - 10' - TRAINER ONE
 
@@ -199,18 +218,41 @@ From now on we use `git lg`
 
 ## 10:35 - 2 💪 Commit in a secondary branch - 5' - TRAINER ONE
 
-See `exercises.md`.
+Follow the steps listed below:
 
-Solution:
-
-```console
-git switch b2
-nano velocity.py            
+1. Move to branch `b2`
+2. Open `velocity.py` using nano
+3. Confirm that the file `velocity.py` looks like this:
+```python
+# Final velocity of a free falling object after a given time
+gravity = 9.81
+time = 2.0
+velocity = gravity * time
+print("After", time, "s a free falling object reaches", velocity, "m/s")
 ```
-Add conversion formula (same formula but different order)
+
+4. Add this line to the file
 ```python
 velocity_kmh = 3.6 * velocity
 ```
+5. Inspect the differences
+6. Commit your changes. Specify the branch name in the commit message!
+7. Inspect the working tree
+
+<details>
+<summary>✅ Solution </summary>
+
+```console
+git switch b2
+nano velocity.py
+```
+
+Add the conversion formula (the same formula, but with the factors in a different order):
+
+```python
+velocity_kmh = 3.6 * velocity
+```
+
 ```console
 git diff
 git add velocity.py
@@ -218,6 +260,7 @@ git commit -m "Convert velocity to km/h on b2"
 git status
 git lg
 ```
+</details>
 
 ## 10:40 - Break - 15'
 
@@ -269,22 +312,20 @@ git diff main~1 b1~1    # changes between parent of latest commit on main and pa
 
 ## 11:05 - 3 💪 Explore differences across branches - 10' - TRAINER TWO
 
-See `exercises.md`. There is an optional challenge.
-
-Exercise:
 Follow the steps listed below:
 
-- Move to branch `b2`
-- Inspect several previous versions in the history of `b2` using `git diff` with appropriate arguments
-- How far back in the history of branch `b2` can you go?
-`git rev-list --count HEAD` # will give the max number of commits in that branch that are reachable from the HEAD
-    - If you see `:` it means there is more content waiting to be shown. 
-    - Click `Enter` to continue scrolling. 
+1. Move to branch `b2`
+2. Inspect several previous versions in the history of `b2` using `git diff` with appropriate arguments
+3. How far back in the history of branch `b2` can you go?
+    - If you see `:` it means there is more content waiting to be shown.
+    - Press `Enter` to continue scrolling.
     - When you reach the end, press `q` to exit
-- Inspect the differences between the latest commit of branch `b2` and branch `b1`
-- Inspect the differences between the `main` branch and the parent of the latest commit on branch `b2`
+4. Inspect the differences between the latest commit of branch `b2` and branch `b1`
+5. Inspect the differences between the `main` branch and the parent of the latest commit on branch `b2`
 
-Solution:
+
+<details>
+<summary>✅ Solution </summary>
 
 ```console
 git switch b2
@@ -296,6 +337,7 @@ git diff HEAD~50        # fails -> unknown revision, our history is not that lon
 git diff b2 b1
 git diff main b2~1
 ```
+</details>
 
 ## 11:15 - Merging branches and conflict resolution - 15' - TRAINER TWO
 
@@ -360,26 +402,26 @@ git lg                                                   # see merge visually
 
 ## 11:30 - 4 💪 A first type for merge and 5 💪 Undo a Bad Merge - 15' - TRAINER TWO
 
-See `exercises.md`. There is an optional challenge under exercise 4.
-
-Exercise 4:
+### 4 💪 A first type of merge
 
 Follow the steps listed below:
 
-- Inspect the differences of `velocity.py` between branches. What lines are there in `velocity.py` in `main` but not in `b2`? 
-- Merge `b2` into `main`
-- Solve any conflicts. The equation is equivalent, but it's easier to keep the whole change from `main`
-- Commit the merge
-- Verify the outcome with a graphed `git log`
-- Run the script. You should see the text `After 2.0 s ... 19.62 m/s or 70.632 km/h`
-- With the merge complete and the script running, you can delete the branch `b2`
+1. Inspect the differences of `velocity.py` between branches. What lines are there in `velocity.py` in `main` but not in `b2`?
+2. Merge `b2` into `main`
+3. Solve any conflicts. The equation is equivalent, but it's easier to keep the whole change from `main`
+4. Commit the merge
+5. Verify the outcome with a graphed `git log`
+6. Run the script. You should see the text `After 2.0 s ... 19.62 m/s or 70.632 km/h`
+7. With the merge complete and the script running, you can delete the branch `b2`
 
-Solution 4:
+<details>
+<summary>✅ Solution </summary>
 
 ```console
-git diff main b2                # show differences all files
+git diff main b2                # show the differences in all files
 ```
-The equation is different and the print line is `main` but not on `b2`
+
+The equation is written differently, and the print line is in `main` but not in `b2`:
 
 ```diff
 -velocity_kmh = velocity * 3.6
@@ -390,8 +432,10 @@ The equation is different and the print line is `main` but not on `b2`
 ```console
 git switch main                 # stand on main
 git merge b2                    # merge b2 into main
-nano velocity.py                # fix conflicts
+nano velocity.py                # fix the conflict
+```
 
+```text
 <<<<<<< HEAD
 velocity_kmh = velocity * 3.6
 print("or", velocity_kmh, "km/h")
@@ -400,39 +444,43 @@ velocity_kmh = 3.6 * velocity
 >>>>>>> b2
 ```
 
-The equation is equivalent, but it's easier to keep the whole change from `main`. Delete the marker lines.
+The equation is equivalent, but it's easier to keep the whole change from `main`. Delete the marker lines and the `b2` version.
+
 ```console
 git diff
 git add velocity.py
 git commit -m "Merge b2 into main"
 git lg                          # verify
-python velocity                 # it still runs!
-git branch -d b2                # the history stays but 'tags' of the branch is deleted
+python velocity.py              # it still runs!
+git branch -d b2                # the history stays, only the 'label' of the branch is deleted
 ```
-Exercise 5:
+</details>
+
+### 5 💪 Undo a bad merge
 
 Merges don't always go as planned. In this exercise you will practice how to cancel a merge while it is in progress.
 
-- Make sure you are on the `main` branch
-- Create a new branch called `bad-merge` and step into it
-- Open `velocity.py` with nano
-- Add the line
+1. Make sure you are on the `main` branch
+2. Create a new branch called `bad-merge` and step into it
+3. Open `velocity.py` with nano
+4. Add the line (yes we are using the wrong units on purpose)
 ```python
 print("under a gravity of", gravity, "km/s2")
 ```
-- Run the script. You should see the new line `under a gravity of 9.81 km/s2`
-- Commit your changes with the message `Print gravity - wrong units`
-- Switch back to `main`
-- Open `velocity.py` with nano
-- Add the line
+> ⚠️ **Watch out:** Make sure there are no double quotes `"` between the variable (gravity) and the commas `,`
+5. Run the script. You should see the new line `under a gravity of 9.81 km/s2`
+6. Commit your changes with the message `Print gravity wrong units`
+7. Switch back to `main`
+8. Open `velocity.py` with nano
+9. Add the line
 ```python
 print("under a gravity of", gravity, "m/s2")
 ```
-- Run the script. You should see the new line `under a gravity of 9.81 m/s2`
-- Commit your changes with the message `Print gravity - correct units`
-- Merge `bad-merge` branch into `main`
-- Use `cat` to see the content of `velocity.py`
-- Check the status of git. You should see something like:
+10. Run the script. You should see the new line `under a gravity of 9.81 m/s2`
+11. Commit your changes with the message `Print gravity correct units`
+12. Merge `bad-merge` branch into `main`
+13. Use `cat` to see the content of `velocity.py`
+14. Check the status of git. You should see something like:
 ```
 You have unmerged paths.
   (fix conflicts and run "git commit")
@@ -442,67 +490,74 @@ Unmerged paths:
   (use "git add <file>..." to mark resolution)
 	both modified:   velocity.py
 ```
-- You notice the changes from `bad-merge` do not make sense. So you decide to take a step back.
-- Use the command `git merge --abort` to cancel the merge process
-- Check the status of git
-- Use `cat` to see the content of `velocity.py`
-- Check the history of git and confirm there was no merge commit created
-- Force delete the `bad-merge` branch using `git branch -D bad-merge`
+15. You notice the changes from `bad-merge` do not make sense. So you decide to take a step back.
+16. Use the command `git merge --abort` to cancel the merge process
+17. Check the status of git
+18. Use `cat` to see the content of `velocity.py`
+19. Check the history of git and confirm there was no merge commit created
+20. Force delete the `bad-merge` branch using `git branch -D bad-merge`
 
-Solution 5:
+<details>
+<summary>✅ Solution </summary>
 
 ```console
 git switch main
 git branch bad-merge
 git switch bad-merge
 ```
-in `velocity.py` add
+
+In `velocity.py` add (yes - wrong units):
+
 ```python
 print("under a gravity of", gravity, "km/s2")
 ```
+
 ```console
 git add velocity.py
-git commit -m "Print gravity on bad-merge"
+git commit -m "Print gravity - wrong units"
 git switch main
 ```
-in `velocity.py` add
+
+In `velocity.py` add:
+
 ```python
 print("under a gravity of", gravity, "m/s2")
 ```
+
 ```console
 git add velocity.py
-git commit -m "Print gravity on main"
-git merge bad-merge          # conflict!
+git commit -m "Print gravity - correct units"
+git merge bad-merge         # conflict!
 cat velocity.py             # conflict markers are visible
 git status                  # velocity.py listed as "both modified"
 git merge --abort
 git status                  # clean - back to where you were before the merge
-cat velocity.py             # conflict markers are gone, file is as it was on main
+cat velocity.py             # conflict markers are gone, the file is as it was on main
 git lg                      # no merge commit was created
 git branch -D bad-merge     # force-delete (it was never cleanly merged)
 git lg                      # back to a clean main
 ```
 
-`git merge --abort` is only available **while a merge is in progress**
+`git merge --abort` is only available **while a merge is in progress**.
 
-The top of the history should look like this (hashes will differ, and remote decorations depend on what you have pushed):
+The top of your history should look like this (hashes will differ, and remote decorations depend on what you have pushed):
 
 ```text
 * d6565ee (HEAD -> main) Print gravity - correct units
 *   41bccfb Merge b2 into main
-|\  
+|\
 | * f6a3c41 Convert velocity to km/h on b2
 * |   834ba50 Merge changes from b1 into main
-|\ \  
+|\ \
 | * | 34c33d1 (b1) Print velocity on b1
 | * | 9de488c Convert velocity to km/h on b1
-| |/  
-* | 1d1f992 Print velocity on main (wrong unit)
-* | 8dd6d57 Convert velocity to km/h
-|/  
-* 9c793c1 (origin/main, origin/HEAD) Ignore log and data files
+* | | 1d1f992 Print velocity on main (wrong unit)
+* | | 8dd6d57 Convert velocity to km/h
+|/ /
+* 9c793c1 (origin/main) Ignore log and data files
 * 9bfc0aa Show result in human readable format
 ```
+</details>
 
 ## 11:45 - Break - 15'
 
@@ -625,83 +680,92 @@ Visit GitHub and confirm the resolved file is there.
 
 ## 14:00 - 6 💪 Rebase instead of merge - 15' - TRAINER TWO
 
-Exercise:
-
-We can use rebase when the changes touch different files or clearly separate parts of a file. This way the rebase is a clean, non-conflicting replay of `history`.
+We can use rebase when the changes touch different files or clearly separate parts of a file. This way the rebase is a clean, non-conflicting replay of history.
 
 Let's make the output more readable. We will round the value stored in the variable `velocity_kmh` to have only 2 decimals. We used this operation in the `PRACTICAL_collaboration.md` in the last session.
 
-- Pull the latest `main` from remote
-- Create a new branch called `round` from `main` and switch to it
-- Open `velocity.py` and change `velocity_kmh = round(velocity * 3.6, 2)`
-- Run the script. You should see
-```
+1. Pull the latest `main` from remote
+2. Create a new branch called `round` from `main` and switch to it
+3. Open `velocity.py` and change `velocity_kmh = round(velocity * 3.6, 2)`
+4. Run the script. You should see
+```python
 After 2.0 s a free falling object reaches 3.24 m/s
 or 11.66 km/h
 under Moon gravity of 1.62 m/s2
 ```
-- Stage and commit it with the message `Round velocity_kmh to have 2 decimals`
-- Switch back to `main`
-- You decide the ensure the variable `velocity` also has two decimals
-- Open `velocity.py` and change `velocity = round(gravity * time, 2)`
-- Run `velocity.py`. You should see
+5. Stage and commit it with the message `Round velocity_kmh to have 2 decimals`
+
+> ⚠️ **Don't skip the steps below:** Steps 7-10 are similar to steps 3-5. So they can be easily overlooked.
+
+
+6. Switch back to `main`
+7. You decide to ensure the variable `velocity` also has two decimals
+8. Open `velocity.py` and change `velocity = round(gravity * time, 2)`
+9. Run `velocity.py`. You should see
 ```python
 After 2.0 s a free falling object reaches 3.24 m/s
 or 11.664000000000001 km/h
 under Moon gravity of 1.62 m/s2
 ```
-- Stage and commit it with the message `Round velocity to have 2 decimals`
-- Inspect the result with `git lg` (or the longer version `git log --oneline --all --graph`).
-- Notice that the two branches (`main` and `round`) have now diverged
-- Switch back to `round` and run `git rebase main`. You should see:
+10. Stage and commit it with the message `Round velocity to have 2 decimals`
+11. Inspect the result with `git lg` (or the longer version `git log --oneline --all --graph`).
+12. Notice that the two branches (`main` and `round`) have now diverged
+13. Switch back to `round` and run `git rebase main`. You should see:
 ```
 Successfully rebased and updated refs/heads/round.
 ```
-- Inspect the result with `git lg` (or the rebase version `git log --oneline --all --graph`)
+14. Inspect the result with `git lg` (or the longer version `git log --oneline --all --graph`)
 
     Compare what you see with the graph from the previous merges:
     - Where does `round` sit relative to `main`?
     - What happened to the original commit on `round`?
 
-- Switch to `main` and merge `round` with `git merge round`
-- Check the graph again — notice that instead of a merge, Git just slides the `main` pointer up to match, like `fast-forwarding` a video to where you already know it ends.
+15. Switch to `main` and merge `round` with `git merge round`
+16. Check the graph again — notice that instead of a merge, Git just slides the `main` pointer up to match, like `fast-forwarding` a video to where you already know it ends.
 
-Solution:
+> ⚠️ Rebase rewrites commit history. It is safe on a local branch that you
+> have not shared with anyone. Avoid rebasing branches that have already been pushed.
+
+<details>
+<summary>✅ Solution </summary>
 
 ```console
 git pull origin main
 git switch -c round
-nano velocity.py        # modify velocity_kmh = round(velocity * 3.6, 2)
+nano velocity.py        # modify: velocity_kmh = round(velocity * 3.6, 2)
 git diff
 git add velocity.py
 git commit -m "Round velocity_kmh to have 2 decimals"
 git switch main
-nano velocity.py        # modify velocity = round(gravity * time, 2)
+nano velocity.py        # modify: velocity = round(gravity * time, 2)
 git diff
 git add velocity.py
 git commit -m "Round velocity to have 2 decimals"
 git switch round
-git rebase main        # Successfully rebased and updated refs/heads/round
-git lg                 # round sits in front of main
+git rebase main         # Successfully rebased and updated refs/heads/round
+git lg                  # round now sits in front of main: a straight line
 ```
 
-> *DO NOT* clear screen here. So that participants can see the effect of rebase
+> Don't clear your screen here, so that you can see the effect of the rebase: the original commit on `round` has been replayed on top of `main` (it now has a new hash).
 
 ```console
 git switch main
-git merge round          # Fast-forward
-git lg                   # main label moves forward
+git merge round         # Fast-forward
+git lg                  # the main label moves forward
 ```
+
 Notice that instead of a merge, Git just slides the `main` pointer up to match, like `fast-forwarding` a video to where you already know it ends.
+
 ```console
 python velocity.py      # both changes are in the script
+```
 
+```text
 After 2.0 s a free falling object reaches 3.24 m/s
 or 11.66 km/h
 under Moon gravity of 1.62 m/s2
 ```
-
-> ⚠️ Rebase rewrites commit history. It is safe on a local branch that you have not shared with anyone. Avoid rebasing branches that have already been pushed.
+</details>
 
 ## 14:15 - Break - 15'
 
