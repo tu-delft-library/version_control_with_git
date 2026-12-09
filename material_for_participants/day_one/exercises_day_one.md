@@ -1,22 +1,18 @@
-
 # Exercises
-
-
-## Vevox 
-- Fill the interactive poll using Vevox: https://vevox.app/
-- Enter the ID shown by the instructor on the screen
 
 ## 1 💪 bio Repository 
 
-- Create a new Git repository on your `Desktop` called `bio`.
+Follow the steps listed below:
+
+1. Create a new Git repository on your `Desktop` called `bio`.
     - **Remember to step out** of your current `free_fall` repository
     - We recommend to make the new repository on your `Desktop`
-- Write a three-line biography for yourself in a file called `me.md`, commit your changes
-- Add a fourth line (e.g. your field of research or a hobby)
-- Display the differences between its *modified* state and its original state. 
-- Stage the file and display the differences between its *staged* state and its original state.
-- Commit your changes
-- Display the git history
+2. Write a three-line biography for yourself in a file called `me.md`, commit your changes
+3. Add a fourth line (e.g. your field of research or a hobby)
+4. Display the differences between its *modified* state and its original state. 
+5. Stage the file and display the differences between its *staged* state and its original state.
+6. Commit your changes
+7. Display the git history
 
 <details>
 <summary>🔍 Click here for hints! </summary>
@@ -31,16 +27,16 @@
 </details>
 
 
-### 🚀 Optional challenge
+#### 🚀 Optional challenge
 When you make changes, they often belong together as one logical improvement. Git lets you group related edits into a single commit so your project stays consistent.
 
 The staging area can hold changes from any number of files that you want to commit as a single snapshot. Let's practice this.
 
-- Navigate to your `bio` repository
-- Create a file called `timeline.md`
-- Add in `timeline.md` your PhD start date (e.g. september 2026)
-- Modify `me.md` with a line `I am a [first/second/third] year PhD student`. Replace the text between `[]` accordingly.
-- Since the new line in biography and the timeline are related, commit the changes in a single commit. Do this by adding both files to the staging area BEFORE running the commit command.
+1. Navigate to your `bio` repository
+2. Create a file called `timeline.md`
+3. Add in `timeline.md` your PhD start date (e.g. september 2026)
+4. Modify `me.md` with a line `I am a [first/second/third] year PhD student`. Replace the text between `[]` accordingly.
+5. Since the new line in biography and the timeline are related, commit the changes in a single commit. Do this by adding both files to the staging area BEFORE running the commit command.
 
 
 <details>
@@ -53,17 +49,19 @@ The staging area can hold changes from any number of files that you want to comm
 
 ## 2 💪 Workflow and `history`
 
-- Navigate to your `bio` repository
-- Open `me.md` in nano 
-- Add a new line `I like ketchup`
-- Execute `git add me.md`
-- Open `me.md` in nano
-- Add a new a line `Ketchup enhances pasta`
-- Execute `git commit -m "My opinions about red sauce"`
-- Look at the contents of `me.md` (e.g. run `cat me.md`)
-- Inspect the changes in the working tree with `git diff`
-- Execute `git restore me.md`
-- Look at the contents of `me.md` (e.g. run `cat me.md`)
+Follow the steps listed below:
+
+1. Navigate to your `bio` repository
+2. Open `me.md` in nano 
+3. Add a new line `I like ketchup`
+4. Execute `git add me.md`
+5. Open `me.md` in nano
+6. Add a new a line `Ketchup enhances pasta`
+7. Execute `git commit -m "My opinions about red sauce"`
+8. Look at the contents of `me.md` (e.g. run `cat me.md`)
+9. Inspect the changes in the working tree with `git diff`
+10. Execute `git restore me.md`
+11. Look at the contents of `me.md` (e.g. run `cat me.md`)
 
 Reflections:
 - Is the second change `Ketchup enhances pasta` applied to the working copy or the version in the staging area?
@@ -72,7 +70,7 @@ Reflections:
 - What happened to the line `Ketchup enhances pasta`?
 
 
-### 🚀 Optional challenge: Getting Rid of Staged Changes
+#### 🚀 Optional challenge: Getting Rid of Staged Changes
 `git restore` can be used to restore a previous commit when unstaged changes have been made, but will it also work for changes that have been staged but not committed? 
 
 Make a change to `me.md`, add that change using `git add`, then use `git restore` to see if you can remove your change.
@@ -129,20 +127,22 @@ The latest modification is gone
 
 ## 3 💪 Undoing the Latest Commit
 
-- Navigate to your `bio` repository
-- Open `me.md`
-- Change the line `I like ketchup` with `I like [your favorite sauce]` (replace inside square brackets)
-- Look at the contents of `me.md` (e.g. run `cat me.md`)
-- Stage the file and commit with the message `My favorite sauce`
-- Open `me.md` and add a new line `I prefer [coffee/tea]` (choose coffee or tea and remove the square brackets)
-- Look at the contents of `me.md` (e.g. run `cat me.md`)
-- Stage the file and commit with the message `My warm drink preference`
-- Check the status of git (to ensure all local changes are committed)
-- Display the git history
-- Imagine you decide to delete the last two bits of personal information from git history. 
-  - Completely delete the last two commits using a hard reset
-- Display the history again. What happened to the lats two commits?
-- Check that `me.md` looks similar to this (assuming you finished exercises 1 and 2):
+Follow the steps listed below:
+
+1. Navigate to your `bio` repository
+2. Open `me.md`
+3. Change the line `I like ketchup` with `I like [your favorite sauce]` (replace inside square brackets)
+4. Look at the contents of `me.md` (e.g. run `cat me.md`)
+5. Stage the file and commit with the message `My favorite sauce`
+6. Open `me.md` and add a new line `I prefer [coffee/tea]` (choose coffee or tea and remove the square brackets)
+7. Look at the contents of `me.md` (e.g. run `cat me.md`)
+8. Stage the file and commit with the message `My warm drink preference`
+9. Check the status of git (to ensure all local changes are committed)
+10. Display the git history
+11. Imagine you decide to delete the last two bits of personal information from git history. 
+    - Completely delete the last two commits using a hard reset
+12. Display the history again. What happened to the lats two commits?
+13. Check that `me.md` looks similar to this (assuming you finished exercises 1 and 2):
 ```
 My name is [name]
 I come from [country]
@@ -151,7 +151,7 @@ I have a [field] background
 [optional] I am a first year PhD student
 I like ketchup
 ```
-- Run `git status`
+14. Run `git status`
 
 <details>
 <summary>🔍 Click here for hints! </summary>
@@ -160,20 +160,20 @@ I like ketchup
 </details>
 
 
-### 🚀 Optional challenge: soft, mixed and hard
+#### 🚀 Optional challenge: soft, mixed and hard
 `git reset` comes in three flavours: `--soft`, `--mixed` (the default) and `--hard`. They differ in how much they undo. 
 
 For each flavour, answer: is the commit removed from the history? Are the changes still in the staging area? Are the changes still in the working tree?
 
-- In `me.md`, change the second line
-- Stage the file and commit
-- Display the git history
-- Run `git reset --soft HEAD~1`
-- Look at `git log --oneline`, `git status` and `git diff --staged`. Where is your change now?
-- Commit the change again 
-- Run `git reset --mixed HEAD~1` and look at `git status`. Where is your change now?
-- Stage and commit the change once more 
-- Run `git reset --hard HEAD~1` and look at `git status` and `cat me.md`. Where is your change now?
+1. In `me.md`, change the second line
+2. Stage the file and commit
+3. Display the git history
+4. Run `git reset --soft HEAD~1`
+5. Look at `git log --oneline`, `git status` and `git diff --staged`. Where is your change now?
+6. Commit the change again 
+7. Run `git reset --mixed HEAD~1` and look at `git status`. Where is your change now?
+8. Stage and commit the change once more 
+9. Run `git reset --hard HEAD~1` and look at `git status` and `cat me.md`. Where is your change now?
 
 
 
@@ -193,16 +193,18 @@ If you want to redo the commit differently (e.g. with a better message or fewer 
 
 ## 4 💪 Amending history
 
-- Navigate to your `bio` repository
-- Add a line to `me.md`: `My favorite food is [your favourite food]`
-- Stage the file and commit it with the vague message `wip` (work in progress)
-- Display the git history. Note the hash of your last commit
-- Replace the message of the last commit with something descriptive, e.g. `Add favorite food`. Do not make a new commit
-- Display the history again. How many commits are there? Did the hash change?
-- Create a new file `recipes.md` with one line about how to prepare your favorite food
-- Stage `recipes.md` and add it to the last commit, keeping **the same message**
-- Display the history again
-- Run `git show --stat` to see the changes added to the last commit. Is `recipes.md` part of the same commit as the new line in `me.md`?
+Follow the steps listed below:
+
+1. Navigate to your `bio` repository
+2. Add a line to `me.md`: `My favorite food is [your favourite food]`
+3. Stage the file and commit it with the vague message `wip` (work in progress)
+4. Display the git history. Note the hash of your last commit
+5. Replace the message of the last commit with something descriptive, e.g. `Add favorite food`. Do not make a new commit
+6. Display the history again. How many commits are there? Did the hash change?
+7. Create a new file `recipes.md` with one line about how to prepare your favorite food
+8. Stage `recipes.md` and add it to the last commit, keeping **the same message**
+9. Display the history again
+10. Run `git show --stat` to see the changes added to the last commit. Is `recipes.md` part of the same commit as the new line in `me.md`?
 
 
 <details>
@@ -218,26 +220,28 @@ If you want to redo the commit differently (e.g. with a better message or fewer 
 
 ## 5 💪 Including Specific Files in `gitignore`
 
-- Navigate to your `bio` repository
-- Create three empty `.pdf` files using `touch a.pdf b.pdf final.pdf` 
-- Create and edit a `.gitignore` file with nano
-- Add a line to ignore all the `pdf` files in your repository
-- Stage and commit `.gitignore`
-- Check the status of all files (including the ignored ones)
-- Open `.gitignore` in nano
-- Add a line afterwards to ask Git to track the file `final.pdf`
-- Check the status of all files (including the ignored ones) 
-  - Note that the file `final.pdf` is listed under `Untracked files`
-- Add a new line `!*.pdf`
-- Check that the contents of `.gitignore` look like this
-  ```console
-  *.pdf
-  !final.pdf
-  !*.pdf
-  ```
-- Check the status of all files (including the ignored ones)
-  - Note that all `pdf` files are now listed under `Untracked files`
-- Reflect: what is the effect of the last line `!*.pdf` on the ignore operation?
+Follow the steps listed below:
+
+1. Navigate to your `bio` repository
+2. Create three empty `.pdf` files using `touch a.pdf b.pdf final.pdf` 
+3. Create and edit a `.gitignore` file with nano
+4. Add a line to ignore all the `pdf` files in your repository
+5. Stage and commit `.gitignore`
+6. Check the status of all files (including the ignored ones)
+7. Open `.gitignore` in nano
+8. Add a line afterwards to ask Git to track the file `final.pdf`
+9. Check the status of all files (including the ignored ones) 
+    - Note that the file `final.pdf` is listed under `Untracked files`
+10. Add a new line `!*.pdf`
+11. Check that the contents of `.gitignore` look like this
+```console
+*.pdf
+!final.pdf
+!*.pdf
+```
+12. Check the status of all files (including the ignored ones)
+    - Note that all `pdf` files are now listed under `Untracked files`
+13. Reflect: what is the effect of the last line `!*.pdf` on the ignore operation?
 
 <details>
 <summary>🔍 Click here for hints! </summary>
@@ -249,7 +253,7 @@ If you want to redo the commit differently (e.g. with a better message or fewer 
 </details>
 
 
-### 🚀 Optional challenge `gitignore`:  Ignoring all data Files in the repository
+#### 🚀 Optional challenge `gitignore`:  Ignoring all data Files in the repository
 Let us assume you have many `.csv` files in different subdirectories of your repository. For example, you might have:
 
 ```console
@@ -274,58 +278,64 @@ This will ignore all the `.csv` files, regardless of their position in the direc
 
 
 ## 6 💪 GitHub GUI: Reading a Commit
-- Browse to your `free_fall` repository on GitHub
-- Click on the text `"XX commits"` to open the history
-- Pick any commit and click on its message to open it
-- Answer the following from the page:
-  - Who made the commit, and when?
-  - Which files were changed?
-  - What do the green and red lines mean? What do the numbers at the top (e.g. +3 −1) mean?
-- Press on the gear icon on top of the `diff` view
-  - Switch between `Unified` and `Split` view. Which one do you prefer?
-- Copy the short hash of that commit (next to the commit title)
-- In your terminal, inside `free_fall`, display the same commit
-- Compare what you see in the terminal with what you see on GitHub
+
+Follow the steps listed below:
+
+1. Browse to your `free_fall` repository on GitHub
+2. Click on the text `"XX commits"` to open the history
+3. Pick any commit and click on its message to open it
+4. Answer the following from the page:
+    - Who made the commit, and when?
+    - Which files were changed?
+    - What do the green and red lines mean? What do the numbers at the top (e.g. +3 −1) mean?
+5. Press on the gear icon on top of the `diff` view
+    - Switch between `Unified` and `Split` view. Which one do you prefer?
+6. Copy the short hash of that commit (next to the commit title)
+7. In your terminal, inside `free_fall`, display the same commit
+8. Compare what you see in the terminal with what you see on GitHub
 
 <details>
 <summary>🔍 Click here for hints! </summary>
 
 - To display a single commit in the shell use `git show <hash>`
-
 </details>
 
 ## 7 💪 GitHub GUI: Browsing the Past
-- Click on the tab **Code** to go to the main page of your `free_fall` repository
-- Click on a `distance.py` to open it
-- Click on **History** (top right of the file view next to a little *circular arrow - clock* icon). 
-- This view shows only the commits that touched this file. Notice the commit that `Ignore png files and plots folder` is not there
-- Go back to the main page of your `free_fall` repository
-- Click on a `distance.py` to open it 
-- On the window where the code is displayed, there is a tab named **Blame**. Click on it.
-  - What information is shown next to each line?
-- Click on the commit message next to one line. Where does it take you?
-- Find the very first commit of the repository (the oldest one in the history)
-- Click the `<>` (Browse files) button next to it. What did your repository look like at that moment?
+
+Follow the steps listed below:
+
+1. Click on the tab **Code** to go to the main page of your `free_fall` repository
+2. Click on a `distance.py` to open it
+3. Click on **History** (top right of the file view next to a little *circular arrow - clock* icon). 
+4. This view shows only the commits that touched this file. Notice the commit that `Ignore png files and plots folder` is not there
+5. Go back to the main page of your `free_fall` repository
+6. Click on a `distance.py` to open it 
+7. On the window where the code is displayed, there is a tab named **Blame**. Click on it.
+    - What information is shown next to each line?
+8. Click on the commit message next to one line. Where does it take you?
+9. Find the very first commit of the repository (the oldest one in the history)
+10. Click the `<>` (Browse files) button next to it. What did your repository look like at that moment?
 
 <details>
 <summary>🔍 Click here for hints! </summary>
+
 - To go to the main page of the repository, click on the tab **Code** or click on the name of the repository on the upper left
 
 </details>
 
-### 🚀 Optional challenge `Github`: Comparing files on GitHub
+#### 🚀 Optional challenge `Github`: Comparing files on GitHub
 
 GitHub has a dedicated page for comparing any two points in your history. There is no button for it in the repository view, so you open it by typing a URL.
 
-- Look at the URL of your repository. It looks like: `https://github.com/<username>/free_fall`
-- Click in the address bar and add `/compare/` at the end
-- After `/compare/`, type the `HEAD~2`, then three dots, then `HEAD`
+1. Look at the URL of your repository. It looks like: `https://github.com/<username>/free_fall`
+2. Click in the address bar and add `/compare/` at the end
+3. After `/compare/`, type the `HEAD~2`, then three dots, then `HEAD`
 ```
 https://github.com/<username>/free_fall/compare/HEAD~2...HEAD
 ```
-- Press Enter
-  - How many commits are between the two timepoints?
-  - How many files changed? Click on one of them to see the `diff`
+4. Press Enter
+    - How many commits are between the two timepoints?
+    - How many files changed? Click on one of them to see the `diff`
 
 <details>
 <summary>🔍 Click here for hints! </summary>
