@@ -340,16 +340,16 @@ This time you'll each work on your **own branch** and merge using a **Pull Reque
 
 **Partner One:**
 
-- Pull the latest changes from `origin/main`
-- Create and switch to a new branch called `mars`
-- Open `velocity_height.py` for editing
-- Modify the gravity from `9.81` to `3.73` (Mars). The line should now read:
+1. Pull the latest changes from `origin/main`
+2. Create and switch to a new branch called `mars`
+3. Open `velocity_height.py` for editing
+4. Modify the gravity from `9.81` to `3.73` (Mars). The line should now read:
 ```python
 gravity = 3.73
 ```
-- Check the differences in `velocity_height.py`
-- Stage `velocity_height.py` and commit with the message `One: use Mars gravity`
-- Push the branch to remote
+5. Check the differences in `velocity_height.py`
+6. Stage `velocity_height.py` and commit with the message `One: use Mars gravity`
+7. Push the branch to remote
 
 <details>
 <summary>🔍 Click here for hints! </summary>
@@ -358,12 +358,12 @@ gravity = 3.73
 - Push a new branch: `git push origin branch-name`
 </details>
 
-- Go to GitHub
-- Since a new branch was pushed, GitHub automatically offers to `Compare & pull request` 
-- Click on the `Compare & pull request` icon
-- A `Comparing changes` window will show. Browse down to see the changes at the bottom. Only the gravity line should appear
-- Add a mini description like `Use Mars gravity` and click on `Create pull request`
-- **Do not merge it yet.**
+8. Go to GitHub
+9. Since a new branch was pushed, GitHub automatically offers to `Compare & pull request` 
+10. Click on the `Compare & pull request` icon
+11. A `Comparing changes` window will show. Browse down to see the changes at the bottom. Only the gravity line should appear
+12. Add a mini description like `Use Mars gravity` and click on `Create pull request`
+13. **Do not merge it yet.**
 
 🔔 **Tell Partner A you've opened a PR — don't merge yet.**
 
@@ -371,16 +371,16 @@ gravity = 3.73
 
 **Partner A:**
 
-- Pull the latest changes from `origin/main`
-- Create and switch to a new branch called `moon`
-- Open `velocity_height.py` for editing
-- Modify the gravity from `9.81` to `1.62` (Moon). The line should now read:
+14. Pull the latest changes from `origin/main`
+15. Create and switch to a new branch called `moon`
+16. Open `velocity_height.py` for editing
+17. Modify the gravity from `9.81` to `1.62` (Moon). The line should now read:
 ```python
 gravity = 1.62
 ```
-- Check the differences in `velocity_height.py`
-- Stage `velocity_height.py` and commit with the message `A: use Moon gravity`
-- Push the branch to remote
+18. Check the differences in `velocity_height.py`
+19. Stage `velocity_height.py` and commit with the message `A: use Moon gravity`
+20. Push the branch to remote
 
 <details>
 <summary>🔍 Click here for hints! </summary>
@@ -390,12 +390,12 @@ gravity = 1.62
 </details>
 
 
-- Go to GitHub
-- Since a new branch was pushed, GitHub automatically offers to `Compare & pull request` 
-- Click on the `Compare & pull request` icon
-- A `Comparing changes` window will show. Browse down to see the changes at the bottom
-- Add a mini description like `Use Moon gravity` and click on `Create pull request`
-- **Do not merge it yet.**
+21. Go to GitHub
+22. Since a new branch was pushed, GitHub automatically offers to `Compare & pull request` 
+23. Click on the `Compare & pull request` icon
+24. A `Comparing changes` window will show. Browse down to see the changes at the bottom
+25. Add a mini description like `Use Moon gravity` and click on `Create pull request`
+26. **Do not merge it yet.**
 
 > Both PRs target `main`. Neither branch has been merged yet, so GitHub will happily let you open both.
 
@@ -413,8 +413,8 @@ This branch has conflicts that must be resolved
 ```
 because `main` moved on (Partner One's merge) since you branched.
 
-- Click **Resolve conflicts** in the GitHub interface
-- You'll see the same markers as in your terminal, but editable in the browser:
+27. Click **Resolve conflicts** in the GitHub interface
+28. You'll see the same markers as in your terminal, but editable in the browser:
 
 ```
 <<<<<<< moon
@@ -428,13 +428,13 @@ gravity = 3.73
 
 Both of you changed the **same** line, and only one planet can win. Partner One's PR was merged first, so we keep Mars.
 
-- Keep `gravity = 3.73`, and delete the other gravity line and all conflict markers
-- The `print` line still says `Earth's surface`, and Git did not warn you about it. Whatever planet you choose, **the text should name the same planet**. Edit that line so it reads:
+29. Keep `gravity = 3.73`, and delete the other gravity line and all conflict markers
+30. The `print` line still says `Earth's surface`, and Git did not warn you about it. Whatever planet you choose, **the text should name the same planet**. Edit that line so it reads:
 ```python
 print("A stone dropped from", height, "m hits the Mars surface at", velocity, "m/s")
 ```
-- Click **Mark as resolved**, then **Commit merge**
-- Merge the Pull Request. GitHub might need a moment to enable the merge. Patience 🧘
+31. Click **Mark as resolved**, then **Commit merge**
+32. Merge the Pull Request. GitHub might need a moment to enable the merge. Patience 🧘
 
 The file should now read:
 ```python
@@ -453,12 +453,12 @@ print("or", velocity_kmh, "km/h")
 **Step 6 — Both partners sync locally and clean up**
 
 **Partner A and Partner One:**
-- Switch back to your local `main` branch
-- Pull the latest changes from `origin/main`
-- View the contents of `velocity_height.py`
-- Run `python velocity_height.py`. You should see `A stone dropped from 20 m hits the Mars surface at 12.214745187681975 m/s` followed by `or 43.973082675655114 km/h`
-- Now that your branch is merged, delete your local branch (`mars` for Partner One, `moon` for Partner A)
-- View the commit graph for all branches
+33. Switch back to your local `main` branch
+34. Pull the latest changes from `origin/main`
+35. View the contents of `velocity_height.py`
+36. Run `python velocity_height.py`. You should see `A stone dropped from 20 m hits the Mars surface at 12.214745187681975 m/s` followed by `or 43.973082675655114 km/h`
+37. Now that your branch is merged, delete your local branch (`mars` for Partner One, `moon` for Partner A)
+38. View the commit graph for all branches
 
 <details>
 <summary>🔍 Click here for hints! </summary>

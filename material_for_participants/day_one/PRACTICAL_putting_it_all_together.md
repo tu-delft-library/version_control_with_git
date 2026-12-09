@@ -3,8 +3,8 @@
 
 We will continue working in the `free_fall` repository from the in person workshop.
 
-- Open a terminal and navigate to your `free_fall` repository (it should be on your `Desktop`)
-- Check that everything is in order:
+1. Open a terminal and navigate to your `free_fall` repository (it should be on your `Desktop`)
+2. Check that everything is in order:
 
 ```
 git status
@@ -26,7 +26,7 @@ If something is off (the folder is missing, or the repo is a mess), jump to **�
 
 ## working tree → staging → history
 
-- Create `velocity.py` in `nano` and add:
+1. Create `velocity.py` in `nano` and add:
     - a comment describing the purpose of the script
     - the gravitational acceleration in meters per second squared
     - the time in seconds
@@ -35,27 +35,27 @@ If something is off (the folder is missing, or the repo is a mess), jump to **�
 gravity = 9.81
 time = 2.0
 ```
-- Check `status`, then stage and commit it with the message `Add velocity.py with gravity and time`
-- Open `velocity.py` in `nano` and add:
+2. Check `status`, then stage and commit it with the message `Add velocity.py with gravity and time`
+3. Open `velocity.py` in `nano` and add:
     - a fourth line with the final velocity formula (v = g * t)
     - a fifth line that prints the result
 ```
 velocity = gravity * time
 print(velocity)
 ```
-- Run the script. The velocity should be 19.62.
-- Run `diff` to see the *unstaged* changes
-- Stage the file
-- Run `diff` again. Notice it shows nothing (all staged changes are compared differently, use `diff --staged`)
-- Commit with the message `Implement final velocity formula`
-- Open `velocity.py` in `nano` and change the fifth line to be more human readable
+4. Run the script. The velocity should be 19.62.
+5. Run `diff` to see the *unstaged* changes
+6. Stage the file
+7. Run `diff` again. Notice it shows nothing (all staged changes are compared differently, use `diff --staged`)
+8. Commit with the message `Implement final velocity formula`
+9. Open `velocity.py` in `nano` and change the fifth line to be more human readable
 ```
 print("After", time, "s a free falling object reaches", velocity, "m/s")
 ```
 > ⚠️ **Watch out:** Make sure there are not double quotes `"` between the variables (time, velocity) and the commas `,`
-- Run `diff` to see the *unstaged* changes
-- Stage and commit with the message `Show result in human readable format`
-- Run the script. The result should show human friendly text around the number `19.62`.
+10. Run `diff` to see the *unstaged* changes
+11. Stage and commit with the message `Show result in human readable format`
+12. Run the script. The result should show human friendly text around the number `19.62`.
 
 You should now have 3 new commits. Run `git log --oneline` to confirm.
 
@@ -70,19 +70,19 @@ You should now have 3 new commits. Run `git log --oneline` to confirm.
 </details>
 
 ## Time travel: restoring old versions
-- Run `status` to make sure there are no changes in your working tree
-- Look at your history with `log --oneline`
-- Use `show HEAD` to view the previous commit
-- Deliberately break the file: open `velocity.py` in nano, delete the second line (definition of gravity)
-- Run the script and notice that Python gives an error.
-- Run `diff` to see the *unstaged* changes
-- Use `restore` to bring back the last **committed** version (discard your uncommitted edit)
-- Run the script. The script should print the whole human readable sentence `After 2.0 s a free falling ...` like it did before.
-- Now go back further: restore `velocity.py` as it existed at `HEAD~1` into your working tree
-- Run the script. The script should only show the number `19.62` no text around it.
-- Run `diff` to see the *unstaged* changes
-- Actually, we prefer the human readable version. Restore back to the latest version.
-- Run the script. The script should print the whole human readable sentence `After 2.0 s a free falling ...` like it did before.
+1. Run `status` to make sure there are no changes in your working tree
+2. Look at your history with `log --oneline`
+3. Use `show HEAD` to view the previous commit
+4. Deliberately break the file: open `velocity.py` in nano, delete the second line (definition of gravity)
+5. Run the script and notice that Python gives an error.
+6. Run `diff` to see the *unstaged* changes
+7. Use `restore` to bring back the last **committed** version (discard your uncommitted edit)
+8. Run the script. The script should print the whole human readable sentence `After 2.0 s a free falling ...` like it did before.
+9. Now go back further: restore `velocity.py` as it existed at `HEAD~1` into your working tree
+10. Run the script. The script should only show the number `19.62` no text around it.
+11. Run `diff` to see the *unstaged* changes
+12. Actually, we prefer the human readable version. Restore back to the latest version.
+13. Run the script. The script should print the whole human readable sentence `After 2.0 s a free falling ...` like it did before.
 
 <details>
 <summary>🔍 Click here for hints! </summary>
@@ -95,14 +95,14 @@ You should now have 3 new commits. Run `git log --oneline` to confirm.
 
 We will soon produce files that should not be tracked
 
-- Run `status` to make sure there are no changes in your working tree
-- Create two new empty files named `debug.log` and `time.log`
-- Run `status` and notice that Git wants to track them
-- Open your `.gitignore` file with nano (it already exists from the in person session)
-- Add a rule at the bottom to ignore all `log` files
-- Confirm with `status` that the `log` files are ignored (only `.gitignore` should be listed as modified)
-- Stage and commit the `.gitignore` file with the message `Ignore log files`
-- Run `git log --oneline` to see the new commit
+1. Run `status` to make sure there are no changes in your working tree
+2. Create two new empty files named `debug.log` and `time.log`
+3. Run `status` and notice that Git wants to track them
+4. Open your `.gitignore` file with nano (it already exists from the in person session)
+5. Add a rule at the bottom to ignore all `log` files
+6. Confirm with `status` that the `log` files are ignored (only `.gitignore` should be listed as modified)
+7. Stage and commit the `.gitignore` file with the message `Ignore log files`
+8. Run `git log --oneline` to see the new commit
 
 <details>
 <summary>🔍 Click here for hints! </summary>
@@ -117,19 +117,20 @@ We will soon produce files that should not be tracked
 
 We forgot to add some files to gitignore. Let's correct that and amend the history
 
-- Make a new directory named `data`
-- Inside the directory `data` add two files: `raw.csv` and `output.csv`
-- Open your `.gitignore` file in nano 
-- Add a rule at the bottom to ignore everything inside `data/`
-- Confirm with `status` that the `data` files are ignored (only `.gitignore` should be listed as modified)
-- Stage `.gitignore` file 
-- **Amend** the previous commit:
+1. Make a new directory named `data`
+2. Inside the directory `data` add two files: `raw.csv` and `output.csv`
+3. Open your `.gitignore` file in nano 
+4. Add a rule at the bottom to ignore everything inside `data/`
+5. Confirm with `status` that the `data` files are ignored (only `.gitignore` should be listed as modified)
+6. Stage `.gitignore` file 
+7. **Amend** the previous commit:
     - Execute the commit command with the `--amend` flag and a new message  `Ignore log and data files`
-- Run `git log --oneline` to see that the last commit was amended:
+8. Run `git log --oneline` to see that the last commit was amended:
     - hash is changed
     - use `git show` to see what changes are included in the latest commit
 
-<details> <summary>🔍 Click here for hints! </summary>
+<details>
+<summary>🔍 Click here for hints! </summary>
 
 - To create a new folder use `mkdir name_of_folder`
 - To create empty files inside a folder use `touch name_of_folder/name_of_file`
@@ -143,9 +144,9 @@ We forgot to add some files to gitignore. Let's correct that and amend the histo
 
 Your GitHub repository already exists, so we only need to send the new commits.
 
-- Push your commits to `origin`
-- Check your GitHub page and confirm that `velocity.py` and all 4 new commits made it across
-- Run `git status` and confirm that your branch is up to date with `origin/main`
+1. Push your commits to `origin`
+2. Check your GitHub page and confirm that `velocity.py` and all 4 new commits made it across
+3. Run `git status` and confirm that your branch is up to date with `origin/main`
 
 You are done! Your history should now look like this:
 
@@ -275,8 +276,8 @@ git commit -m "Add README and LICENSE"
 
 The above script should generate a local repository with a commit history. But you still need to add the remote repository:
 
-- Create a new empty repository on GitHub called `free_fall` (no README/license, you already have those). If you already have one with that name, delete it on GitHub first (Settings, at the bottom of the page) or pick another name.
-- Connect your local repo to it and push all your commits.
+1. Create a new empty repository on GitHub called `free_fall` (no README/license, you already have those). If you already have one with that name, delete it on GitHub first (Settings, at the bottom of the page) or pick another name.
+2. Connect your local repo to it and push all your commits.
 
 ```
 git remote add origin git@github.com:<your-user-name>/free_fall.git
@@ -289,7 +290,7 @@ git remote -v
 git push origin main
 ```
 
-- Refresh the GitHub page and confirm every file and all commits made it across.
+3. Refresh the GitHub page and confirm every file and all commits made it across.
 
 
 ## ⚠️Solution to solve this PRACTICAL ⚠️
@@ -343,8 +344,8 @@ git commit -m "Ignore log and data files"
 ```
 </details>
 
-- Push your local changes to remote
+1. Push your local changes to remote
 ```
 git push origin main
 ```
-- Refresh the GitHub page and confirm every file and all commits made it across.
+2. Refresh the GitHub page and confirm every file and all commits made it across.
