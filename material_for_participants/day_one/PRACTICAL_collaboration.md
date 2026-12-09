@@ -77,7 +77,7 @@ $ git status
 ...
 nothing to commit, working tree clean
 ```
-Push the change back to the **Owner's** repository:
+Push the change back to the shared repository:
 
 ```
 $ git push origin main
@@ -134,7 +134,7 @@ $ git status
 ...
 nothing to commit, working tree clean
 ```
-Push the change back to your remote repository
+Push to the shared repository
 
 ```
 $ git push origin main
@@ -188,7 +188,7 @@ $ git status
 ...
 nothing to commit, working tree clean
 ```
-Push the change back to your remote repository
+Push to the shared repository
 
 ```
 $ git push origin main
@@ -274,7 +274,7 @@ Make these changes as **1️⃣ Partner One** contribution, following the same w
 - When you are done, remove the text between []
 - Save changes and exit nano
 - Stage and commit the `README.md`
-- Push to remote
+- Push to the shared repository
 
 - **🅰️ Partner A** run `git pull` locally
 - **🅰️ Partner A** run `git log --oneline` and confirm you see the `README.md` file locally
@@ -292,7 +292,7 @@ Make these changes as **🅰️ Partner A** contribution
   3. If software is kept as in-house development, share with collaborators under proprietary license or agreement only: `Copyright (c) [YEAR] Technische Universiteit Delft, [NON-EMPLOYEES], Delft, the Netherlands`
 - Save changes and exit nano
 - Stage and commit the `LICENSE` file
-- Push to remote
+- Push to the shared repository
 
 - **1️⃣ Partner One** run `git pull` locally
 - **1️⃣ Partner One** run `git log --oneline` and confirm you see the `LICENSE` file locally
@@ -306,7 +306,7 @@ Decide who is going to perform this task:
 - Generate a CITATION.cff file using this [website](https://citation-file-format.github.io/cff-initializer-javascript/#/)
 - Download the generated file and move it to the repository
 - Stage and commit the `CITATION.cff`
-- Push to remote
+- Push to the shared repository
 
 - **Other partner** run `git pull` locally
 - **Other partner** run `git log --oneline` and confirm you see the `CITATION.cff` file locally
@@ -356,7 +356,7 @@ $ git status
 ```
 
 - Stage and commit the three files with the message `Add time.py, README and LICENSE from collaboration`
-- Push to `origin`
+- Push to the shared repository
 
 ### Check that everything is in place (1️⃣ Partner One)
 
