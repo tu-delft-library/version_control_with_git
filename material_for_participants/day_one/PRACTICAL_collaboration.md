@@ -1,7 +1,7 @@
 # PRACTICAL: Getting started with Collaboration
 
 > Adapted from *Version Control with Git — Episode 8: Collaborating*, Software Carpentry / The Carpentries, licensed [CC-BY 4.0](https://swcarpentry.github.io/git-novice/LICENSE.html). 
-
+* * *
 ## PART 0: Setting up
 
 ### Pick your roles
@@ -30,7 +30,7 @@ $ cd ~/Desktop
 $ git clone git@github.com:<owner-username>/free_fall.git free_fall_partner
 ```
 
-
+* * *
 ## PART 1: A new script
 
 In this part you will build a tiny Python script together. It calculates how long an object takes to hit the ground when dropped from a given height.
@@ -310,3 +310,86 @@ Decide who is going to perform this task:
 
 - **Other partner** run `git pull` locally
 - **Other partner** run `git log --oneline` and confirm you see the `CITATION.cff` file locally
+
+* * *
+
+## PART 3: Back to your own repository
+
+On the next workshop we continue working in your own `free_fall` repository. At the moment the new files (`time.py`, `README.md` and `LICENSE`) only exist in the shared repository. In this part, **Partner One** brings them home.
+
+> ⚠️ **Watch out:** `free_fall_partner` and your own `free_fall` are two **different** repositories with two **different** remotes. Always check which folder you are in (`pwd`) before you commit or push.
+
+**Partner A:** you don't need to do anything, your repository already has all the files. Help your partner check each step, then swap roles for the final check.
+
+### Copy the files into your own repository (Partner One)
+
+- Go to your Desktop and check that both folders are there
+
+```
+$ cd ~/Desktop
+$ ls
+```
+
+You should see `free_fall` and `free_fall_partner`.
+
+- Copy the three files from the shared clone into your own repository
+
+```
+$ cp free_fall_partner/time.py free_fall/
+$ cp free_fall_partner/README.md free_fall/
+$ cp free_fall_partner/LICENSE free_fall/
+```
+
+> If your own `free_fall` already had a `README.md` or `LICENSE`, they are now replaced by the filled-in versions. That is what we want.
+
+- Move into your **own** repository and confirm it is the right one
+
+```
+$ cd free_fall
+$ git remote -v
+```
+
+`origin` must point to **your own** GitHub repository (your username), not your partner's.
+
+- Check the status. Git should list `time.py` as untracked, and `README.md` / `LICENSE` as untracked or modified
+
+```
+$ git status
+```
+
+- Stage and commit the three files with the message `Add time.py, README and LICENSE from collaboration`
+- Push to `origin`
+
+### Check that everything is in place (Partner One)
+
+- Run the script. It should print the rounded value `1.43`
+
+```
+$ python time.py
+```
+
+- Run `git status`. It should say `nothing to commit, working tree clean` and that your branch is up to date with `origin/main`
+- Run `git log --oneline` and confirm the new commit is at the top
+- Check your GitHub page: `time.py`, `README.md` and `LICENSE` should be there
+
+### Put the shared clone away (Partner One)
+
+The clone `free_fall_partner` is still connected to your partner's repository. To avoid pushing to the wrong place by accident, it is best to delete it
+
+```
+$ cd ~/Desktop
+$ rm -rf free_fall_partner
+```
+
+You are done!
+
+<details>
+<summary>🔍 Click here for hints! </summary>
+
+- To copy a file use `cp path/to/file destination/`
+- To see which folder you are in use `pwd`
+- To see which remote a repository is connected to use `git remote -v`
+- To stage several files at once use `git add file1 file2 file3`
+- To push to the remote repository use `git push origin main`
+- If something went wrong, use the **⚠️Solution to start this PRACTICAL⚠️** at the bottom of `PRACTICAL_putting_it_all_together` to rebuild your repository
+</details>
