@@ -72,7 +72,7 @@ cat velocity.py
 `velocity.py` should look like this:
 
 ```python
-# Final velocity of an object after free falling during a given time
+# Final velocity of a free falling object after a given time
 gravity = 9.81
 time = 2.0
 velocity = gravity * time
@@ -372,7 +372,7 @@ nano velocity.py         # edit the file within the conflict markers
 `velocity.py` should look like this:
 
 ```python
-# Final velocity of an object after free falling during a given time
+# Final velocity of a free falling object after a given time
 gravity = 9.81
 time = 2.0
 velocity = gravity * time
