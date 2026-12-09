@@ -8,22 +8,22 @@
 
 Get into pairs. Decide who will be:
 
-- **Partner A — the Owner.** This person's GitHub repository (e.g. the `free_fall` repo from earlier exercises) will be the shared project.
-- **Partner One — the Collaborator.** This person will clone the Owner's repository and contribute changes to it.
+- **🅰️ Partner A — the Owner.** This person's GitHub repository (e.g. the `free_fall` repo from earlier exercises) will be the shared project.
+- **1️⃣ Partner One — the Collaborator.** This person will clone the Owner's repository and contribute changes to it.
 
-### Granting access (Partner A)
+### Granting access (🅰️ Partner A)
 
 - On GitHub, navigate to your repository's page.
 - Click **Settings → Collaborators → Add people**.
-- Enter your partner's (Partner One's) GitHub username and send the invite.
+- Enter your partner's (1️⃣ Partner One's) GitHub username and send the invite.
 
-**Partner One** should now check [https://github.com/notifications](https://github.com/notifications) or their email, and accept the invitation.
+**1️⃣ Partner One** should now check [https://github.com/notifications](https://github.com/notifications) or their email, and accept the invitation.
 
-### Cloning the shared repository (Partner One)
+### Cloning the shared repository (1️⃣ Partner One)
 
-- **Partner One** downloads a copy of **Partner A**'s repository.
-- Since **Partner One** already has a local repo named `free_fall`, clone into a ⚠️**different folder** ⚠️ so the two don't collide
-- Replace `<owner-username>` with **Partner A**'s GitHub username.
+- **1️⃣ Partner One** downloads a copy of **🅰️ Partner A**'s repository.
+- Since **1️⃣ Partner One** already has a local repo named `free_fall`, clone into a ⚠️**different folder** ⚠️ so the two don't collide
+- Replace `<owner-username>` with **🅰️ Partner A**'s GitHub username.
 
 ```
 $ cd ~/Desktop
@@ -43,7 +43,7 @@ h = ½ · g · t²    →    t = √(2h / g)
 
 > ⚠️ **Watch out:** Follow the instructions carefully to avoid conflicts. We will learn how to solve conflicts on the next session.
 
-### Making and sharing a change (Partner One)
+### Making and sharing a change (1️⃣ Partner One)
 
 Move into the cloned repository
 
@@ -85,21 +85,21 @@ $ git push origin main
 
 Note that you didn't need to create a remote called `origin` yourself — Git names it that automatically when you clone.
 
-### Retrieving the change (Partner A)
+### Retrieving the change (🅰️ Partner A)
 
-Back on **Partner A**'s machine, pull down the new commit:
+Back on **🅰️ Partner A**'s machine, pull down the new commit:
 
 ```
 $ git pull origin main
 ```
 
-Check the repository's commit history with `git log --oneline`. You should now see **Partner One**'s commit.
+Check the repository's commit history with `git log --oneline`. You should now see **1️⃣ Partner One**'s commit.
 
 At this point, three copies of the project are back in sync: the Owner's local repo, the Collaborator's local repo, and the copy on GitHub.
 
 
 
-### Making and sharing another change (Partner A)
+### Making and sharing another change (🅰️ Partner A)
 
 Edit `time.py`
 
@@ -140,21 +140,21 @@ Push the change back to your remote repository
 $ git push origin main
 ```
 
-### Retrieving the change (Partner One)
+### Retrieving the change (1️⃣ Partner One)
 
-Back on **Partner One**'s machine, pull down the new commit:
+Back on **1️⃣ Partner One**'s machine, pull down the new commit:
 
 ```
 $ git pull origin main
 ```
 
-Check the repository's commit history with `git log --oneline`. You should now see **Partner A**'s commit.
+Check the repository's commit history with `git log --oneline`. You should now see **🅰️ Partner A**'s commit.
 
 Run the script on your machine too, and check that you get the same result as your partner.
 
 
 
-### Making and sharing another change (Partner One)
+### Making and sharing another change (1️⃣ Partner One)
 
 Edit `time.py`
 
@@ -194,15 +194,15 @@ Push the change back to your remote repository
 $ git push origin main
 ```
 
-### Retrieving the change (Partner A)
+### Retrieving the change (🅰️ Partner A)
 
-Back on **Partner A**'s machine, pull down the new commit:
+Back on **🅰️ Partner A**'s machine, pull down the new commit:
 
 ```
 $ git pull origin main
 ```
 
-Check the repository's commit history with `git log --oneline`. You should now see **Partner One**'s commit.
+Check the repository's commit history with `git log --oneline`. You should now see **1️⃣ Partner One**'s commit.
 
 Run the script on your machine too, and check that you get the same result as your partner.
 
@@ -231,7 +231,7 @@ As you have noticed there are a few **quick wins** you can do to make this repos
 
 ### Add a README
 
-Make these changes as **Partner One** contribution, following the same workflow you just practiced:
+Make these changes as **1️⃣ Partner One** contribution, following the same workflow you just practiced:
 
 - Pull from remote
 - Create a `README.md` using `nano`
@@ -276,12 +276,12 @@ Make these changes as **Partner One** contribution, following the same workflow 
 - Stage and commit the `README.md`
 - Push to remote
 
-- **Partner A** run `git pull` locally
-- **Partner A** run `git log --oneline` and confirm you see the `README.md` file locally
+- **🅰️ Partner A** run `git pull` locally
+- **🅰️ Partner A** run `git log --oneline` and confirm you see the `README.md` file locally
 
 ### Add a **LICENSE** file
 
-Make these changes as **Partner A** contribution
+Make these changes as **🅰️ Partner A** contribution
 
 - Create a `LICENSE` file using nano
 - Pick an MIT license from [https://choosealicense.com](https://choosealicense.com) and paste it in.
@@ -294,8 +294,8 @@ Make these changes as **Partner A** contribution
 - Stage and commit the `LICENSE` file
 - Push to remote
 
-- **Partner One** run `git pull` locally
-- **Partner One** run `git log --oneline` and confirm you see the `LICENSE` file locally
+- **1️⃣ Partner One** run `git pull` locally
+- **1️⃣ Partner One** run `git log --oneline` and confirm you see the `LICENSE` file locally
 
 ### 🚀 Optional
 
@@ -315,13 +315,13 @@ Decide who is going to perform this task:
 
 ## PART 3: Back to your own repository
 
-On the next workshop we continue working in your own `free_fall` repository. At the moment the new files (`time.py`, `README.md` and `LICENSE`) only exist in the shared repository. In this part, **Partner One** brings them home.
+On the next workshop we continue working in your own `free_fall` repository. At the moment the new files (`time.py`, `README.md` and `LICENSE`) only exist in the shared repository. In this part, **1️⃣ Partner One** brings them home.
 
 > ⚠️ **Watch out:** `free_fall_partner` and your own `free_fall` are two **different** repositories with two **different** remotes. Always check which folder you are in (`pwd`) before you commit or push.
 
-**Partner A:** you don't need to do anything, your repository already has all the files. Help your partner check each step, then swap roles for the final check.
+**🅰️ Partner A:** you don't need to do anything, your repository already has all the files. Help your partner check each step, then swap roles for the final check.
 
-### Copy the files into your own repository (Partner One)
+### Copy the files into your own repository (1️⃣ Partner One)
 
 - Go to your Desktop and check that both folders are there
 
@@ -340,8 +340,6 @@ $ cp free_fall_partner/README.md free_fall/
 $ cp free_fall_partner/LICENSE free_fall/
 ```
 
-> If your own `free_fall` already had a `README.md` or `LICENSE`, they are now replaced by the filled-in versions. That is what we want.
-
 - Move into your **own** repository and confirm it is the right one
 
 ```
@@ -351,7 +349,7 @@ $ git remote -v
 
 `origin` must point to **your own** GitHub repository (your username), not your partner's.
 
-- Check the status. Git should list `time.py` as untracked, and `README.md` / `LICENSE` as untracked or modified
+- Check the status. Git should list `time.py` and `README.md` / `LICENSE` as untracked
 
 ```
 $ git status
@@ -360,7 +358,7 @@ $ git status
 - Stage and commit the three files with the message `Add time.py, README and LICENSE from collaboration`
 - Push to `origin`
 
-### Check that everything is in place (Partner One)
+### Check that everything is in place (1️⃣ Partner One)
 
 - Run the script. It should print the rounded value `1.43`
 
@@ -372,7 +370,7 @@ $ python time.py
 - Run `git log --oneline` and confirm the new commit is at the top
 - Check your GitHub page: `time.py`, `README.md` and `LICENSE` should be there
 
-### Put the shared clone away (Partner One)
+### Put the shared clone away (1️⃣ Partner One)
 
 The clone `free_fall_partner` is still connected to your partner's repository. To avoid pushing to the wrong place by accident, it is best to delete it
 
