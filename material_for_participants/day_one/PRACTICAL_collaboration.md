@@ -27,7 +27,7 @@ Get into pairs. Decide who will be:
 
 ```
 $ cd ~/Desktop
-$ git clone git@github.com:<owner-username>/free_fall.git free_fall-<owner-username>
+$ git clone git@github.com:<owner-username>/free_fall.git free_fall_partner
 ```
 
 
@@ -48,7 +48,7 @@ h = ½ · g · t²    →    t = √(2h / g)
 Move into the cloned repository
 
 ```
-$ cd ~/Desktop/fall-<owner-username>
+$ cd ~/Desktop/free_fall_partner
 ```
 Create a new script named `time.py`
 
