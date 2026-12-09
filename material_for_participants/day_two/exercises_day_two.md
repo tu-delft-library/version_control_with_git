@@ -420,6 +420,8 @@ The top of your history should look like this (hashes will differ, and remote de
 
 
 ## 6 💪 Rebase instead of merge
+> TODO replace with fix divergent branches using git reset
+
 We can use rebase when the changes touch different files or clearly separate parts of a file. This way the rebase is a clean, non-conflicting replay of history.
 
 Let's make the output more readable. We will round the value stored in the variable `velocity_kmh` to have only 2 decimals. We used this operation in the `PRACTICAL_collaboration.md` in the last session.
