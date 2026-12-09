@@ -30,10 +30,16 @@ Open another tab in the `hidden terminal`, `cd` to `<local-repo-directory>` and 
 ```console
 gitautopush --sleep 10 .
 ```
+#### Open vevox
+- Open vevox in different browser tab [TuDelft Vevox](https://tudelft.vevox.com/#/meetings)
+- Open `Branching and merging with Git`
+- Present and keep it open for later
+
 
 #### Open slides
 
 Slides work better if you open them in your device: [slides](https://tud365.sharepoint.com/:p:/r/sites/ResearchDataServices/Gedeelde%20documenten/Training/Research_Software_Training/lesson_plans/resources/Intermediate%20version%20control%20with%20Git.pptx?d=w33d15b9f24e94794aaa7624d5b908dd3&csf=1&web=1&e=rgIzM0)
+
 
 ## 9:20 - Buffer - 10'
 
@@ -767,16 +773,16 @@ under Moon gravity of 1.62 m/s2
 ```
 </details>
 
-## 14:15 - Break - 15'
+## 14:15 - Break - 10'
 
-## 14:30 - 💻 PRACTICAL - Conflicts with Remote Repositories - 40' - TRAINER ONE
+## 14:25 - 💻 PRACTICAL - Conflicts with Remote Repositories - 40' - TRAINER ONE
 
 
 see `PRACTICAL_remote_conflicts.md`
 
 Share experiences or highlight concepts that you noticed were still a bit confusing.
 
-## 15:10 - VS Code demo - 10' - TRAINER ONE
+## 15:05 - VS Code demo - 10' - TRAINER ONE
 
 Some people prefer to use a GUI to work with Git. Let's explore that using VSCode. I will do a short demo.
 
@@ -823,15 +829,9 @@ Some people prefer to use a GUI to work with Git. Let's explore that using VSCod
   - Show the out of "Accept combination"
   - Show it can also be edited manually
 
-## 15:20 - Summarize key points - 5' - TRAINER ONE
+## 15:15 - - 💪 Final Vevox - 10' - CATA
 
-Using VS code
-
-- **Branches**: create isolated lines of development with `git branch` and `git switch`.
-- **Merging**: bring changes together with `git merge`. Git creates a merge commit
-- **Conflicts**: happen when the same lines were changed in both branches. Always: edit -> remove markers -> `git add` -> `git commit`
-- **Remote workflows**: `clone`, `push`, `pull`. Pull before you push. Conflicts can happen on remotes too, and are resolved the same way
-- **Escape hatches**: if a conflict surprises you and you need time to think `git merge --abort` is a safe exit
+Branching and merging with Git
 
 ## 15:25 - Give feedback about the course - 5' - TRAINER ONE
 
