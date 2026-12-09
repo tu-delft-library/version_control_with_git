@@ -273,17 +273,64 @@ This will ignore all the `.csv` files, regardless of their position in the direc
 </details>
 
 
-## 6 💪 GitHub GUI 
+## 6 💪 GitHub GUI: Reading a Commit
+- Browse to your `free_fall` repository on GitHub
+- Click on the text `"XX commits"` to open the history
+- Pick any commit and click on its message to open it
+- Answer the following from the page:
+  - Who made the commit, and when?
+  - Which files were changed?
+  - What do the green and red lines mean? What do the numbers at the top (e.g. +3 −1) mean?
+- Press on the gear icon on top of the `diff` view
+  - Switch between `Unified` and `Split` view. Which one do you prefer?
+- Copy the short hash of that commit (next to the commit title)
+- In your terminal, inside `free_fall`, display the same commit
+- Compare what you see in the terminal with what you see on GitHub
 
-- Browse to your `free_fall` repository on GitHub.
-- Under the Code tab, find and click on the text that says “XX commits” (where “XX” is some number). You should see the history log.
-- Click on, the **three buttons** to the right of each commit.
-- What information can you gather/explore from these buttons?
-- How would you get that same information in the shell? 
+<details>
+<summary>🔍 Click here for hints! </summary>
 
+- To display a single commit in the shell use `git show <hash>`
 
-## 7 💪 GitHub Timestamps 
+</details>
 
-- Go to the repo you just created on GitHub and check the timestamps of the files.  
-- How does GitHub record times, and why?  
-- Hover over the timestamp, you can see the exact time at which the last change to the file occurred. 
+## 7 💪 GitHub GUI: Browsing the Past
+- Click on the tab **Code** to go to the main page of your `free_fall` repository
+- Click on a `distance.py` to open it
+- Click on **History** (top right of the file view next to a little *circular arrow - clock* icon). 
+- This view shows only the commits that touched this file. Notice the commit that `Ignore png files and plots folder` is not there
+- Go back to the main page of your `free_fall` repository
+- Click on a `distance.py` to open it 
+- On the window where the code is displayed, there is a tab named **Blame**. Click on it.
+  - What information is shown next to each line?
+- Click on the commit message next to one line. Where does it take you?
+- Find the very first commit of the repository (the oldest one in the history)
+- Click the `<>` (Browse files) button next to it. What did your repository look like at that moment?
+
+<details>
+<summary>🔍 Click here for hints! </summary>
+- To go to the main page of the repository, click on the tab **Code** or click on the name of the repository on the upper left
+
+</details>
+
+### 🚀 Optional challenge `Github`: Comparing files on GitHub
+
+GitHub has a dedicated page for comparing any two points in your history. There is no button for it in the repository view, so you open it by typing a URL.
+
+- Look at the URL of your repository. It looks like: `https://github.com/<username>/free_fall`
+- Click in the address bar and add `/compare/` at the end
+- After `/compare/`, type the `HEAD~2`, then three dots, then `HEAD`
+```
+https://github.com/<username>/free_fall/compare/HEAD~2...HEAD
+```
+- Press Enter
+  - How many commits are between the two timepoints?
+  - How many files changed? Click on one of them to see the `diff`
+
+<details>
+<summary>🔍 Click here for hints! </summary>
+
+- Make sure there are three dots (instead of two dots) in the URL
+- Check that there are no typos in the username or repository name
+
+</details>

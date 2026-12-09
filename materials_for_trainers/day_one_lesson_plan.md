@@ -615,23 +615,30 @@ git push origin main            # uploads the new commit. Refresh GitHub to see 
 ```
 
 
-## 13:40 -  6 💪 GitHub GUI + 7 💪 GitHub Timestamps  - 10'
-> TODO: these exercises feel really boring. Is there a better way to explore GitHub without going into PRs and such?
+## 13:40 -  6 💪 GitHub GUI: Reading a Commit + 7 💪 GitHub GUI: Browsing the Past  - 10'
 
-See `exercises.md`. There is an optional challenge under each numbered exercise.
+## 6 💪 GitHub GUI: Reading a Commit
 
-#### `GitHub GUI` solution:
+**Setup:** Share your screen and walk through it live on your own `free_fall`.
 
-When you click on the left-most button, you’ll see all of the changes that were made in that particular commit. Green shaded lines indicate additions and red ones removals. In the shell we can do the same thing with git diff. In particular, git diff ID1..ID2 where ID1 and ID2 are commit identifiers (e.g. git diff a3bf1e5..041e637) will show the differences between those two commits.
+- **Who and when:** Author name and avatar are under the commit title, with a relative time ("3 days ago"). Hovering shows the exact timestamp.
+- **Files changed:** Shown in the file list on the left and as headers in the diff. The summary at the top reads "Showing N changed files".
+- **Green and red lines:** Green lines starting with `+` were added. Red lines starting with `-` were removed. A modified line appears as one red line (old) and one green line (new). This is the same logic as `git diff` in the terminal.
+- **Numbers like `+3 −1`:** 3 lines added and 1 line removed in that file (or in the whole commit, for the top summary).
+- **Unified vs Split:** Unified shows old and new in one column. Split shows old on the left and new on the right. There is no right answer. Split is easier for small edits, Unified is better on narrow screens.
+- **Short hash:** The copy button is next to the commit title, and the short hash is 7 characters.
+- **Terminal:** Run `git show <hash>`. The output matches the GitHub page: author, date, message, and the same diff with `+` and `-`. Only the presentation differs.
 
-The middle button (with the picture of two overlapping squares or pages) copies the full identifier of the commit to the clipboard. In the shell, git log will show you the full commit identifier for each commit.
+**Key message:** GitHub is just a graphical view of what `git log` and `git show` already tell you.
 
-The right-most button lets you view all of the files in the repository at the time of that commit. To do this in the shell, we’d need to checkout the repository at that particular time. We can do this with git checkout ID where ID is the identifier of the commit we want to look at. If we do this, we need to remember to put the repository back to the right state afterwards!
 
-#### `GitHub Timestamps` solution:
+## 7 💪 GitHub GUI: Browsing the Past
 
-GitHub displays timestamps in a human readable relative format (i.e. “22 hours ago” or “three weeks ago”). However, if you hover over the timestamp, you can see the exact time at which the last change to the file occurred.
-
+- **File History:** Only commits that touched `distance.py` are listed. The commit `Ignore png files and plots folder` is missing because it only changed `.gitignore`. The terminal equivalent is `git log distance.py`.
+- **Blame, information per line:** The last commit that modified each line (message, author avatar, relative time, short hash). The terminal equivalent is `git blame distance.py`. Useful for asking "when and why did this line change?"
+- **Clicking a commit message in Blame:** It opens the commit page (the same view as exercise 6), showing the full diff of the commit that last changed that line.
+- **Finding the first commit:** Open the commits list and scroll to the bottom, then click **Older** until the end of the list. The terminal equivalent is `git log --reverse`, or `git log --oneline | tail -1`.
+- **Browse files (`<>`):** Shows the repository as it was at that commit, probably just one or two files. The URL now contains the commit hash instead of a branch name. Git stores full snapshots, so you can go back to any point in time. Return to the present by clicking **Code** or the repository name.
 
 ## 13:50 - Pulling a fresh copy of repo - 10'
 
@@ -673,25 +680,31 @@ Example of license file
 MIT License
 Copyright (c) 2026 C. Tobon Gomez, Delft, the Netherlands
 ```
-> *INSTRUCTOR NOTE* Last run most people finished after 20-25mins. You can also suggest that they get started on the home assignment.
+> *INSTRUCTOR NOTE* Make sure people run part 3 as it is needed to have the same start point for DAY 2
 
 ## 14:40 - 💪 Vevox - 10'
 
 ### Question 1: Places to Create Git Repositories
-> TODO: rephrase this so that it is clear that recipes is already a repository. Maybe adding the git init after cd recipes
-
-Alfredo has a local repository to store his favorite recipes. 
+Alfredo made a local repository called recipes a few weeks ago.
 Alfredo would also like to track information about desserts specifically.
-Alfredo creates a desserts project inside his recipes project with the following sequence of commands:
-```console
-cd ~/Desktop    
-cd recipes      
-ls -a           
-mkdir desserts 
-cd desserts    
-git init        
-ls -a   # ensure the .git subdirectory 
-```
+Alfredo creates a desserts project inside his recipes project
+
+with the following sequence of commands:
+
+$ cd ~/Desktop    # return to Desktop directory
+$ cd recipes      # go into recipes directory, which is already a Git repository
+$ ls -a           # ensure the .git subdirectory is still present in the recipes directory
+$ mkdir desserts  # make a sub-directory recipes/desserts
+$ cd desserts     # go into desserts subdirectory
+$ git init        # make the desserts subdirectory a Git repository
+$ ls -a           # ensure the .git subdirectory is present indicating we have created a new Git repository
+Is the git init command,
+
+run inside the desserts subdirectory,
+
+required for tracking files stored in the
+
+desserts subdirectory?
 Is the `git init` command, run inside the desserts subdirectory, required for tracking files stored in the desserts subdirectory?
 
 ### Answer 1
