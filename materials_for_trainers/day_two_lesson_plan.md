@@ -400,7 +400,7 @@ git lg                                                   # see merge visually
 
 > **ADVANCED** If you really want to see the differences during a merge use: `git diff :1:velocity.py :2:velocity.py`
 
-## 11:30 - 4 💪 A first type for merge and 5 💪 Undo a Bad Merge - 15' - TRAINER TWO
+## 11:30 - 4 💪 A first type of merge and 5 💪 Undo a Bad Merge - 15' - TRAINER TWO
 
 ### 4 💪 A first type of merge
 
