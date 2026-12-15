@@ -418,6 +418,99 @@ The top of your history should look like this (hashes will differ, and remote de
 ```
 </details>
 
+## 6 🚀 Optional: Solve a merge conflict in VS Code
+
+If you haven't already, download and install [Visual Studio Code](https://code.visualstudio.com/download) on your computer 
+
+You just saw the demo. Now you repeat the workflow on your own, in your own `free_fall` repository, using a **different file and different planets**. The code in `distance.py` is calculated with the gravity of the Moon (`1.62`). You will create two branches that each pick a different planet, merge both, and solve the conflict with the VS Code interface.
+
+1. Open VS Code and the folder `free_fall`. Check in the lower left corner that you are on `main` and that there are no pending changes
+2. Create a new branch called `venus` (and switch to it) using the VS Code interface
+3. Open `distance.py` and change **two** lines: `gravity = 8.87` and `Moon` -> `Venus` in the `print` line
+4. Stage the file and commit with the message `Use Venus gravity in distance.py`
+5. Go back to `main`. Confirm `distance.py` has the Moon values again
+6. Create a new branch called `neptune` **from `main`** and switch to it
+7. Open `distance.py` and change the same **two** lines: `gravity = 11.15` and `Moon` -> `Neptune`
+8. Stage the file and commit with the message `Use Neptune gravity in distance.py`
+9. Go back to `main` and merge `venus` into it. This merge is clean
+10. Merge `neptune` into `main`. VS Code reports a conflict
+11. Open `distance.py`. Notice there are **two** conflicting blocks. Solve both by keeping the **same planet** in both: the value of `gravity` and the name in the `print` line must agree
+12. Stage the file and commit the merge
+13. Verify the result: run `python distance.py`, check the status of git and check the commit graph
+14. Delete the branches `venus` and `neptune`
+
+Discuss with your neighbour: which parts did VS Code do for you? Which part could it **not** check for you?
+
+<details>
+<summary>🔍 Click here for hints! </summary>
+
+- To create or switch branch, click on the branch name in the lower left corner
+- To stage a file, click on the `+` next to it in the Source Control tab (left menu)
+- To merge, open the `...` menu of the Source Control tab -> `Branch` -> `Merge Branch...`. You can also right click on the branch in `Git graph` and choose `merge into current branch`
+- The file in conflict is listed under `Merge Changes` in the Source Control tab
+- Depending on your VS Code version you will see buttons above each conflict (`Accept Current Change`, `Accept Incoming Change`, `Accept Both Changes`) or a button `Resolve in Merge Editor`. Both ways work. **Current** is the branch you stand on (`main`), **incoming** is the branch you are merging (`neptune`)
+- To delete a branch, use `Git: Delete Branch...` in the command palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) or `git branch -d venus neptune` in the terminal
+</details>
+
+<details>
+<summary>✅ Solution </summary>
+
+In VS Code: click on the branch name `main` (lower left) -> `Create new branch...` -> `venus`. In `distance.py`:
+
+```python
+gravity = 8.87
+...
+print("After", time,"s the free fall distance on Venus is", distance, "m")
+```
+
+Stage with `+`, write `Use Venus gravity in distance.py` and click `Commit`. Click on the branch name -> `main` (the file goes back to the Moon values). Click on the branch name -> `Create new branch from...` -> `neptune` from `main`. In `distance.py`:
+
+```python
+gravity = 11.15
+...
+print("After", time,"s the free fall distance on Neptune is", distance, "m")
+```
+
+Stage and commit with `Use Neptune gravity in distance.py`. Go back to `main` and merge: `...` -> `Branch` -> `Merge Branch...` -> `venus` (clean, `main` just moves forward). Repeat with `neptune`: conflict! `distance.py` appears under `Merge Changes`. Open it. There are two blocks:
+
+```text
+<<<<<<< HEAD
+gravity = 8.87
+=======
+gravity = 11.15
+>>>>>>> neptune
+```
+
+```text
+<<<<<<< HEAD
+print("After", time,"s the free fall distance on Venus is", distance, "m")
+=======
+print("After", time,"s the free fall distance on Neptune is", distance, "m")
+>>>>>>> neptune
+```
+
+Both blocks must go to the same side. For example, click `Accept Incoming Change` on both blocks to keep Neptune. Then stage the file with `+`, keep (or edit) the pre-filled message `Merge branch 'neptune'` and commit.
+
+```console
+python distance.py      # After 5 s the free fall distance on Neptune is 139.375 m
+git status              # nothing to commit, working tree clean
+git lg                  # the merge commit on top
+git branch -d venus neptune
+```
+
+The graph should look similar to this:
+
+```bash
+*   xxxxxxx (HEAD -> main) Merge branch 'neptune'
+|\  
+| * xxxxxxx (neptune) Use Neptune gravity in distance.py
+* | xxxxxxx (venus) Use Venus gravity in distance.py
+|/  
+* xxxxxxx previous commit
+```
+
+> **Take home message:** the graphical interface makes the mechanics easier (colours, buttons, no markers to delete by hand), but it does not make the decision for you. If you accept `Current` for one block and `Incoming` for the other, Git is perfectly happy and you end up with Venus gravity and a text saying Neptune. Always run the code after resolving.
+</details>
 
 
 ## 7 🚀 Optional: Interactive Git 
