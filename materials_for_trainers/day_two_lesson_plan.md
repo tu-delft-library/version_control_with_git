@@ -683,105 +683,18 @@ Visit GitHub and confirm the resolved file is there.
 
 > **Key message:** the conflict resolution steps are identical whether the divergence comes from a colleague or from your own edit on GitHub. **Pull before you push.**
 
-## 14:00 - 6 💪 Rebase instead of merge - 15' - TRAINER TWO
-> TODO: Replace this section - fix divergent branches using git reset 
-We can use rebase when the changes touch different files or clearly separate parts of a file. This way the rebase is a clean, non-conflicting replay of history.
-
-Let's make the output more readable. We will round the value stored in the variable `velocity_kmh` to have only 2 decimals. We used this operation in the `PRACTICAL_collaboration.md` in the last session.
-
-1. Pull the latest `main` from remote
-2. Create a new branch called `round` from `main` and switch to it
-3. Open `velocity.py` and change `velocity_kmh = round(velocity * 3.6, 2)`
-4. Run the script. You should see
-```python
-After 2.0 s a free falling object reaches 3.24 m/s
-or 11.66 km/h
-under Moon gravity of 1.62 m/s2
-```
-5. Stage and commit it with the message `Round velocity_kmh to have 2 decimals`
-
-> ⚠️ **Don't skip the steps below:** Steps 7-10 are similar to steps 3-5. So they can be easily overlooked.
-
-
-6. Switch back to `main`
-7. You decide to ensure the variable `velocity` also has two decimals
-8. Open `velocity.py` and change `velocity = round(gravity * time, 2)`
-9. Run `velocity.py`. You should see
-```python
-After 2.0 s a free falling object reaches 3.24 m/s
-or 11.664000000000001 km/h
-under Moon gravity of 1.62 m/s2
-```
-10. Stage and commit it with the message `Round velocity to have 2 decimals`
-11. Inspect the result with `git lg` (or the longer version `git log --oneline --all --graph`).
-12. Notice that the two branches (`main` and `round`) have now diverged
-13. Switch back to `round` and run `git rebase main`. You should see:
-```
-Successfully rebased and updated refs/heads/round.
-```
-14. Inspect the result with `git lg` (or the longer version `git log --oneline --all --graph`)
-
-    Compare what you see with the graph from the previous merges:
-    - Where does `round` sit relative to `main`?
-    - What happened to the original commit on `round`?
-
-15. Switch to `main` and merge `round` with `git merge round`
-16. Check the graph again — notice that instead of a merge, Git just slides the `main` pointer up to match, like `fast-forwarding` a video to where you already know it ends.
-
-> ⚠️ Rebase rewrites commit history. It is safe on a local branch that you
-> have not shared with anyone. Avoid rebasing branches that have already been pushed.
-
-<details>
-<summary>✅ Solution </summary>
-
-```console
-git pull origin main
-git switch -c round
-nano velocity.py        # modify: velocity_kmh = round(velocity * 3.6, 2)
-git diff
-git add velocity.py
-git commit -m "Round velocity_kmh to have 2 decimals"
-git switch main
-nano velocity.py        # modify: velocity = round(gravity * time, 2)
-git diff
-git add velocity.py
-git commit -m "Round velocity to have 2 decimals"
-git switch round
-git rebase main         # Successfully rebased and updated refs/heads/round
-git lg                  # round now sits in front of main: a straight line
-```
-
-> Don't clear your screen here, so that you can see the effect of the rebase: the original commit on `round` has been replayed on top of `main` (it now has a new hash).
-
-```console
-git switch main
-git merge round         # Fast-forward
-git lg                  # the main label moves forward
-```
-
-Notice that instead of a merge, Git just slides the `main` pointer up to match, like `fast-forwarding` a video to where you already know it ends.
-
-```console
-python velocity.py      # both changes are in the script
-```
-
-```text
-After 2.0 s a free falling object reaches 3.24 m/s
-or 11.66 km/h
-under Moon gravity of 1.62 m/s2
-```
-</details>
-
-## 14:15 - Break - 10'
-
-## 14:25 - 💻 PRACTICAL - Conflicts with Remote Repositories - 40' - TRAINER ONE
+## 14:00 - 💻 PRACTICAL - Conflicts with Remote Repositories - 50' - TRAINER ONE
 
 
 see `PRACTICAL_remote_conflicts.md`
 
 Share experiences or highlight concepts that you noticed were still a bit confusing.
 
-## 15:05 - VS Code demo - 10' - TRAINER ONE
+## 14:50 - - 💪 Final Vevox - 10' - CATA
+
+Branching and merging with Git
+
+## 15:00 - VS Code demo - 10' - TRAINER ONE
 
 Some people prefer to use a GUI to work with Git. Let's explore that using VSCode. I will do a short demo.
 
@@ -790,7 +703,7 @@ Some people prefer to use a GUI to work with Git. Let's explore that using VSCod
 - Open VSCode
 - Open folder `free_fall`
 - Explain file browser
-- Click on each file to show content: `velocity.py, time.py.distance.py, .gitignore`
+- Click on each file to show content: `velocity.py time.py distance.py .gitignore`
 - Explain the left tab to find the git menu
   - Show the log in the bottom left
   - Also open `Git graph` as it is your favorite plugin
@@ -828,10 +741,102 @@ Some people prefer to use a GUI to work with Git. Let's explore that using VSCod
   - Show the out of "Accept combination"
   - Show it can also be edited manually
 
-## 15:15 - - 💪 Final Vevox - 10' - CATA
+## 15:10 - 6 💪 Solve a merge conflict in VS Code - 10' - TRAINER ONE
 
-Branching and merging with Git
+You just saw the demo. Now you repeat the workflow on your own, in your own `free_fall` repository, using a **different file and different planets**. The code in `distance.py` is calculated with the gravity of the Moon (`1.62`). You will create two branches that each pick a different planet, merge both, and solve the conflict with the VS Code interface.
 
-## 15:25 - Give feedback about the course - 5' - TRAINER ONE
+1. Open VS Code and the folder `free_fall`. Check in the lower left corner that you are on `main` and that there are no pending changes
+2. Create a new branch called `venus` (and switch to it) using the VS Code interface
+3. Open `distance.py` and change **two** lines: `gravity = 8.87` and `Moon` -> `Venus` in the `print` line
+4. Stage the file and commit with the message `Use Venus gravity in distance.py`
+5. Go back to `main`. Confirm `distance.py` has the Moon values again
+6. Create a new branch called `neptune` **from `main`** and switch to it
+7. Open `distance.py` and change the same **two** lines: `gravity = 11.15` and `Moon` -> `Neptune`
+8. Stage the file and commit with the message `Use Neptune gravity in distance.py`
+9. Go back to `main` and merge `venus` into it. This merge is clean
+10. Merge `neptune` into `main`. VS Code reports a conflict
+11. Open `distance.py`. Notice there are **two** conflicting blocks. Solve both by keeping the **same planet** in both: the value of `gravity` and the name in the `print` line must agree
+12. Stage the file and commit the merge
+13. Verify the result: run `python distance.py`, check the status of git and check the commit graph
+14. Delete the branches `venus` and `neptune`
+
+Discuss with your neighbour: which parts did VS Code do for you? Which part could it **not** check for you?
+
+<details>
+<summary>🔍 Click here for hints! </summary>
+
+- To create or switch branch, click on the branch name in the lower left corner
+- To stage a file, click on the `+` next to it in the Source Control tab (left menu)
+- To merge, open the `...` menu of the Source Control tab -> `Branch` -> `Merge Branch...`. You can also right click on the branch in `Git graph` and choose `merge into current branch`
+- The file in conflict is listed under `Merge Changes` in the Source Control tab
+- Depending on your VS Code version you will see buttons above each conflict (`Accept Current Change`, `Accept Incoming Change`, `Accept Both Changes`) or a button `Resolve in Merge Editor`. Both ways work. **Current** is the branch you stand on (`main`), **incoming** is the branch you are merging (`neptune`)
+- To delete a branch, use `Git: Delete Branch...` in the command palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) or `git branch -d venus neptune` in the terminal
+</details>
+
+<details>
+<summary>✅ Solution </summary>
+
+In VS Code: click on the branch name `main` (lower left) -> `Create new branch...` -> `venus`. In `distance.py`:
+
+```python
+gravity = 8.87
+...
+print("After", time,"s the free fall distance on Venus is", distance, "m")
+```
+
+Stage with `+`, write `Use Venus gravity in distance.py` and click `Commit`. Click on the branch name -> `main` (the file goes back to the Moon values). Click on the branch name -> `Create new branch from...` -> `neptune` from `main`. In `distance.py`:
+
+```python
+gravity = 11.15
+...
+print("After", time,"s the free fall distance on Neptune is", distance, "m")
+```
+
+Stage and commit with `Use Neptune gravity in distance.py`. Go back to `main` and merge: `...` -> `Branch` -> `Merge Branch...` -> `venus` (clean, `main` just moves forward). Repeat with `neptune`: conflict! `distance.py` appears under `Merge Changes`. Open it. There are two blocks:
+
+```text
+<<<<<<< HEAD
+gravity = 8.87
+=======
+gravity = 11.15
+>>>>>>> neptune
+```
+
+```text
+<<<<<<< HEAD
+print("After", time,"s the free fall distance on Venus is", distance, "m")
+=======
+print("After", time,"s the free fall distance on Neptune is", distance, "m")
+>>>>>>> neptune
+```
+
+Both blocks must go to the same side. For example, click `Accept Incoming Change` on both blocks to keep Neptune. Then stage the file with `+`, keep (or edit) the pre-filled message `Merge branch 'neptune'` and commit.
+
+```console
+python distance.py      # After 5 s the free fall distance on Neptune is 139.375 m
+git status              # nothing to commit, working tree clean
+git lg                  # the merge commit on top
+git branch -d venus neptune
+```
+
+The graph should look similar to this:
+
+```bash
+*   xxxxxxx (HEAD -> main) Merge branch 'neptune'
+|\  
+| * xxxxxxx (neptune) Use Neptune gravity in distance.py
+* | xxxxxxx (venus) Use Venus gravity in distance.py
+|/  
+* xxxxxxx previous commit
+```
+
+> **Take home message:** the graphical interface makes the mechanics easier (colours, buttons, no markers to delete by hand), but it does not make the decision for you. If you accept `Current` for one block and `Incoming` for the other, Git is perfectly happy and you end up with Venus gravity and a text saying Neptune. Always run the code after resolving.
+</details>
+
+
+
+## 15:20 - Give feedback about the course - 5' - TRAINER ONE
 
 Go to the link in `links.md`
+
+## 15:25 -  Buffer - 5'
