@@ -685,12 +685,12 @@ Visit GitHub and confirm the resolved file is there.
 
 ## 14:00 - 💻 PRACTICAL - Conflicts with Remote Repositories - 50' - TRAINER ONE
 
-
+> TODO test PRACTICAL for consistency of conflict 3
 see `PRACTICAL_remote_conflicts.md`
 
 Share experiences or highlight concepts that you noticed were still a bit confusing.
 
-## 14:50 - - 💪 Final Vevox - 10' - CATA
+## 14:50 - 💪 Final Vevox - 10' - TRAINER ONE
 
 Branching and merging with Git
 
@@ -741,7 +741,8 @@ Some people prefer to use a GUI to work with Git. Let's explore that using VSCod
   - Show the out of "Accept combination"
   - Show it can also be edited manually
 
-## 15:10 - 6 💪 Solve a merge conflict in VS Code - 10' - TRAINER ONE
+## 15:10 - [Optional] 6 💪 Solve a merge conflict in VS Code - 10' - TRAINER ONE
+> TODO test VScode exercise 
 
 You just saw the demo. Now you repeat the workflow on your own, in your own `free_fall` repository, using a **different file and different planets**. The code in `distance.py` is calculated with the gravity of the Moon (`1.62`). You will create two branches that each pick a different planet, merge both, and solve the conflict with the VS Code interface.
 
