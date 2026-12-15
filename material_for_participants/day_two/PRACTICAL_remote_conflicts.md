@@ -332,6 +332,123 @@ print("A stone dropped from", height, "m hits the Earth's surface at", velocity,
 
 ---
 
+## 💪 Conflict 3: Fix a divergence with reset
+
+A merge keeps both histories and adds a merge commit. Sometimes that is not what you want: your local commit was a mistake, or it is so small that a merge commit is just noise. In that case you can **throw the local commit away, align `main` with the remote, and redo the change on top**.
+
+You have already used `git reset --hard HEAD~1` to move a branch back in time. Here you will use `git reset` to move `main` to a *different place*: the remote version, `origin/main`.
+
+Both of you will round a different value in `velocity_height.py` and both of you will commit to `main`.
+
+> The expected outputs below assume Earth gravity (`gravity = 9.81`). Do this challenge **before** optional challenge 2, which changes the gravity to Mars.
+
+**Step 1 — Start from a clean, synchronised `main`**
+
+**Partner A and Partner One** (Partner A in `free_fall`, Partner One in `free_fall_partner`):
+
+1. Switch to `main`
+2. Pull the latest changes from `origin/main`
+3. Check the status of git. You should see `Your branch is up to date with 'origin/main'` and no local changes
+
+**Step 2 — Partner One rounds `velocity` and pushes**
+
+**Partner One:**
+
+4. Open `velocity_height.py` for editing
+5. Modify the line that calculates `velocity` so that it reads:
+```python
+velocity = round(math.sqrt(2 * gravity * height), 2)
+```
+6. Run `python velocity_height.py`. The first line should now show `19.81 m/s`
+7. Check the differences in `velocity_height.py`
+8. Stage `velocity_height.py` and commit with the message `One: round velocity to 2 decimals`
+9. Push changes to remote
+
+🔔 **Tell Partner A you've pushed. Partner A — DO NOT PULL.**
+
+**Step 3 — Partner A commits locally and discovers the divergence**
+
+**Partner A:**
+
+10. Open `velocity_height.py` for editing
+11. Modify the line that calculates `velocity_kmh` so that it reads:
+```python
+velocity_kmh = round(velocity * 3.6, 2)
+```
+12. Run `python velocity_height.py`. The second line should show `or 71.31 km/h`
+13. Stage `velocity_height.py` and commit with the message `A: round velocity_kmh to 2 decimals`
+14. Download the remote history **without merging** it: `git fetch origin`
+15. Check the status of git. Git tells you the branches have diverged:
+```text
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+```
+16. View the commit graph. It should look like this:
+```bash
+* xxxxxxx (HEAD -> main) A: round velocity_kmh to 2 decimals
+| * xxxxxxx (origin/main) One: round velocity to 2 decimals
+|/
+* xxxxxxx Resolve: combine stone and Earth surface
+```
+- Which commit exists only on your machine? Which one only on the remote?
+- Where does the history split?
+
+<details>
+<summary>🔍 Click here for hints! </summary>
+
+- To download the remote history without merging use `git fetch origin`
+- To see the commit graph use `git log --oneline --graph --all` or the alias `git lg`
+</details>
+
+**Step 4 — Partner A aligns `main` with the remote using reset**
+
+> ✋ **Decision time:** you don't want a merge commit for such a tiny change. You will move `main` to `origin/main` and redo your change on top. Before throwing anything away, create a safety net.
+
+**Partner A:**
+
+17. Create a branch called `backup` at your current commit. It keeps your local commit alive
+18. Move `main` to the remote version with `git reset --hard origin/main`
+19. Check the status of git and the commit graph
+    - Is `main` in sync with `origin/main` now?
+    - Where is `backup`?
+20. Run `python velocity_height.py`. Partner One's change is there, but your rounding of `velocity_kmh` is gone. You should see `19.81 m/s` followed by `or 71.316 km/h`
+21. Redo your change: modify the line that calculates `velocity_kmh` so that it reads `velocity_kmh = round(velocity * 3.6, 2)`
+22. Run `python velocity_height.py`. You should see `19.81 m/s` followed by `or 71.32 km/h`
+23. Stage `velocity_height.py` and commit with the message `A: round velocity_kmh to 2 decimals`
+24. Push changes to remote. It should work without any force
+25. Delete the `backup` branch. Git will refuse with `-d` because it was never merged: use `-D`
+26. View the commit graph. Compare it with the merge from Conflict 1: is there a merge commit?
+
+```bash
+* xxxxxxx (HEAD -> main, origin/main) A: round velocity_kmh to 2 decimals
+* xxxxxxx One: round velocity to 2 decimals
+* xxxxxxx Resolve: combine stone and Earth surface
+```
+
+<details>
+<summary>🔍 Click here for hints! </summary>
+
+- To create a branch without switching to it use `git branch name_of_branch`
+- To move the current branch (and your files) to the remote version use `git reset --hard origin/main`
+- To force-delete a branch use `git branch -D name_of_branch`
+- To push to remote use `git push origin main`
+</details>
+
+> ⚠️ `git reset --hard` discards the commits **and any uncommitted changes** from your branch. That is why you created `backup` first. Only reset commits that you have **not pushed**. Resetting commits that other people already have means rewriting shared history.
+
+**Step 5 — Partner One syncs**
+
+🔔 **Tell Partner One you've pushed.**
+
+**Partner One:**
+
+27. Pull the latest changes from `origin/main`
+28. View the contents of `velocity_height.py` and the commit graph
+
+> **Success:** Both partners have both roundings in `velocity_height.py` and the same straight-line history on `main`, with no merge commit. The local commit was never lost while you worked: it was safe in `backup` until you were done.
+
+---
+
 ## 🚀 Optional challenge: Diverged history (branches + Pull Request on GitHub)
 
 This time you'll each work on your **own branch** and merge using a **Pull Request (PR)** in GitHub. A PR is a tool to merge the changes from a `branch` into `main`. Each of you will choose a different planet for the gravity, so Git won't be able to decide for you.
@@ -442,9 +559,9 @@ The file should now read:
 gravity = 3.73
 height = 20
 import math
-velocity = math.sqrt(2 * gravity * height)
+velocity = round(math.sqrt(2 * gravity * height), 2)
 print("A stone dropped from", height, "m hits the Mars surface at", velocity, "m/s")
-velocity_kmh = velocity * 3.6
+velocity_kmh = round(velocity * 3.6, 2)
 print("or", velocity_kmh, "km/h")
 ```
 
@@ -456,7 +573,7 @@ print("or", velocity_kmh, "km/h")
 33. Switch back to your local `main` branch
 34. Pull the latest changes from `origin/main`
 35. View the contents of `velocity_height.py`
-36. Run `python velocity_height.py`. You should see `A stone dropped from 20 m hits the Mars surface at 12.214745187681975 m/s` followed by `or 43.973082675655114 km/h`
+36. Run `python velocity_height.py`. You should see `A stone dropped from 20 m hits the Mars surface at 12.21 m/s` followed by `or 43.96 km/h`
 37. Now that your branch is merged, delete your local branch (`mars` for Partner One, `moon` for Partner A)
 38. View the commit graph for all branches
 
@@ -477,5 +594,6 @@ print("or", velocity_kmh, "km/h")
 - In Conflict 1, Partner A edited a different line than Partner One. Why was the push still rejected?
 - What is the difference between a **push rejected** and a **pull conflict**? At which moment does Git detect each of them?
 - Why does Git ask you to pull before you push, rather than just overwriting the remote?
-- In the optional challenge, why is it useful to work on separate branches and merge with a PR instead of everyone pushing straight to `main`?
+- In conflict 3, what is the difference between fixing a divergence with a merge and fixing it with a reset? When is a reset a safe choice, and when is it dangerous?
+- In optional challenge, why is it useful to work on separate branches and merge with a PR instead of everyone pushing straight to `main`?
 - What habits would help you and your collaborators run into fewer conflicts in a real project?
